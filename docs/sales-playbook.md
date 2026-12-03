@@ -1,74 +1,101 @@
-# BuildGenie Labs — Enquiry to Delivery Playbook
+# BuildGenie Labs — Enquiry to Client Playbook
 
-Internal operating guide for handling enquiries created through the Project Advisor, email and direct introductions.
+Internal operating guide for handling enquiries from the public Project Advisor through conversion into a client account.
 
-## 1. Lead intake
+## 1. Public enquiry intake
 
-The website currently prepares an email draft. It does not submit or store a lead automatically. A lead only enters the team's workflow after the visitor sends the email or contacts BuildGenie directly.
+When a visitor submits the Project Advisor form, the public website sends the contact details, selected service interest and recent advisor conversation to the workspace API.
 
-When an enquiry arrives, record:
-- Contact name and email.
-- Company, product and website, if supplied.
-- Original problem or opportunity.
-- Business stage and desired outcome.
-- Advisor conversation and initial recommendation, if included.
-- Services or engagement the prospect is considering.
-- Date received, owner and next action.
+The API:
+- Creates a lead in the **New** stage.
+- Stores the contact name, email, company, phone if provided, source, service interest and advisor context.
+- Sends a branded acknowledgement email to the prospect when the email provider is configured. The lead is saved even if acknowledgement delivery fails.
 
-## 2. First review
+The team should review new leads in **Operations → Lead pipeline**. Assign an owner and check the advisor conversation before deciding how to proceed.
 
-Assign an owner and classify the enquiry:
+## 2. Review and qualification invitation
 
-| Enquiry type | Initial qualification |
-|---|---|
-| Validation | What assumption or decision needs evidence? |
-| Strategy | What business, audience or market decision needs clarity? |
-| Marketing & growth | What is the current baseline, target audience and acquisition bottleneck? |
-| Technology & products | What user problem, product scope and technical constraints are involved? |
-| Specialist services | What exact deliverable, volume and deadline are required? |
-| Customer support | What channels, coverage, volume and escalation needs exist? |
+Open the lead record and review:
+- The prospect's stated problem and desired outcome.
+- Service interest and the Project Advisor conversation.
+- Contact details and whether the right decision-maker is involved.
+- Any missing context that should be clarified before a meeting.
 
-Do not assume the advisor recommendation is a final scope. Treat it as a conversation starter.
+When ready, choose **Qualified**. The system opens an editable email draft. Staff must review and can change the recipient, subject and message before sending.
 
-## 3. Discovery conversation
+On send:
+- The API appends a private, expiring booking link to the email.
+- The lead moves from **New** to **Qualified** only after the email provider accepts the message.
+- The invitation is recorded against the lead. Rejected or uncertain delivery is not treated as a successful qualification; check delivery before retrying.
 
-Before preparing a proposal, clarify:
-1. The desired business outcome.
-2. The customer or user who needs to benefit.
-3. Current stage, evidence and what has already been tried.
-4. Scope, dependencies, stakeholders and decision-maker.
-5. Timing, budget comfort and constraints.
-6. How the client will recognise useful progress.
+Do not manually change a New lead to Qualified. Use the reviewed invitation action so the email and booking invitation remain connected to the lead.
 
-Keep the discussion focused on the problem before prescribing an engagement.
+## 3. Discovery booking and Google Calendar
 
-## 4. Proposal structure
+The prospect opens the custom BuildGenie booking page from the invitation and selects a 30-minute slot.
 
-Every proposal should include:
-- Brief understanding of the business and challenge.
-- Desired outcome and success measures.
-- Recommended engagement and rationale.
-- Scope, deliverables and exclusions.
-- Timeline, milestones, client responsibilities and review rounds.
-- Fee, payment schedule and treatment of third-party costs.
-- Assumptions, validity period and acceptance step.
+Availability is calculated from:
+- Busy intervals returned by the company's Google Calendar FreeBusy API.
+- Existing bookings already recorded in the workspace.
 
-Use the published service catalogue as the guide-rate source. Technology work remains custom-scoped. Do not turn a guide rate into a fixed quote where the volume or requirements are not yet defined.
+The API checks availability again when the prospect reserves a slot, then creates the event on the configured company Google Calendar, invites the prospect and requests a Google Meet conference.
 
-## 5. Commercial terms
+After the booking is created:
+- The booking and invitation remain linked to the original lead.
+- The lead automatically moves from **Qualified** to **Discovery**.
+- A booking activity is recorded with the scheduled time.
+- Staff can see the booking status and Google Meet link on the lead record.
 
-Current published terms:
-- One-off engagements: 70% to start and 30% before final handover.
-- Growth subscriptions: three-month initial term, billed monthly in advance.
-- Prepayment discounts: 5% for quarterly prepayment and 10% for annual prepayment.
-- Advertising spend, paid tools, creator fees, incentives and other third-party costs are separate and approved before commitment.
-- Acquisition targets are agreed from the starting baseline and channel economics; they are not unconditional guarantees.
+If Google Calendar or Meet is still confirming the event, refresh the lead's booking status rather than creating a second invitation or booking.
 
-Always confirm the current rate card and exact scope before sending a proposal.
+## 4. Discovery
 
-## 6. Kickoff checklist
+Hold the discovery conversation and record the outcome on the lead:
+- Service interest and business need.
+- Budget range and decision timeline.
+- Stakeholders, constraints and decision criteria.
+- Discovery notes, next action and follow-up date.
 
-Do not begin delivery until the following are agreed:
+Only move the lead to **Proposal** when the discovery work is sufficiently complete. The system enforces the stage order; a Qualified lead cannot be moved manually to Discovery because booking is what advances it.
+
+## 5. Proposal
+
+Prepare and record the proposal summary, including:
+- Understanding of the business and challenge.
+- Desired outcomes and success measures.
+- Recommended engagement, scope, deliverables and exclusions.
+- Timeline, milestones and client responsibilities.
+- Fee, payment schedule, assumptions and acceptance step.
+
+Record the estimated value and any follow-up action on the lead. Once the proposal is presented and the opportunity moves into commercial discussion, advance it to **Negotiation**.
+
+The current automated email composer covers the initial qualification and booking invitation. Proposal and negotiation communications remain staff-managed; stage movement does not silently send an email.
+
+## 6. Negotiation and outcome
+
+Use **Negotiation** while scope, timing, pricing or terms are being agreed.
+
+When the prospect accepts the commercial terms, move the lead to **Won**. If the opportunity does not proceed, mark it **Lost** and record the reason in the lead notes. Use **Archived** for records that should leave the active pipeline.
+
+The API enforces the sequence:
+**New → Qualified → Discovery → Proposal → Negotiation → Won**
+
+Lost and Archived are available as closing outcomes.
+
+## 7. Convert a Won lead to a client
+
+A Won lead can be converted from its lead detail page. Conversion creates:
+- A client organisation using the lead's company and contact details.
+- A client account in **Onboarding** status, linked back to the source lead.
+- A conversion activity in the lead's history.
+
+Conversion is idempotent: repeating the action for the same lead returns the existing client account rather than creating a duplicate.
+
+Client portal invitations, engagement setup, commercial onboarding and kickoff remain subsequent onboarding steps. Creating the client account does not by itself mean delivery has started.
+
+## 8. Commercial and kickoff checklist
+
+Before delivery begins, confirm:
 - Proposal and scope approved.
 - Payment milestone received.
 - Primary contact and decision-maker confirmed.
@@ -78,6 +105,11 @@ Do not begin delivery until the following are agreed:
 - Baseline, milestones and reporting format documented.
 - First working session scheduled.
 
-## 7. Close the loop
+Current published terms:
+- One-off engagements: 70% to start and 30% before final handover.
+- Growth subscriptions: three-month initial term, billed monthly in advance.
+- Prepayment discounts: 5% for quarterly prepayment and 10% for annual prepayment.
+- Advertising spend, paid tools, creator fees, incentives and other third-party costs are separate and approved before commitment.
+- Acquisition targets are agreed from the starting baseline and channel economics; they are not unconditional guarantees.
 
-For every enquiry, record the outcome: discovery booked, proposal sent, won, lost, deferred or not a fit. Note the reason and the next date/action where applicable. This creates a useful pipeline without overstating conversion performance.
+Always confirm the current rate card and exact scope before sending a proposal.
