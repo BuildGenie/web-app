@@ -171,21 +171,35 @@ function BrandMark() {
 }
 
 export default async function SpecialistServicesPage() {
-  const backendServices = await getPublicServices().catch(() => []);
-  const backendPackages = backendServices.flatMap((service) => service.packages ?? []);
-  const catalogueLive = backendServices.length > 0;
-  const dynamicServices = services.map((service) => ({
-    ...service,
-    pricing: service.pricing.map((line) => {
-      const label = line.split(":")[0].trim().toLowerCase().replace(/\s*\/\s*/g, "/");
-      const match = backendPackages.find((pkg) => {
-        const name = pkg.name.trim().toLowerCase().replace(/\s*\/\s*/g, "/");
-        return label.includes(name) || name.includes(label);
-      });
-      const config = (match?.configuration ?? {}) as Record<string, unknown>;
-      return typeof config.displayPrice === "string" ? `${line.split(":")[0]}: ${config.displayPrice}` : line;
-    }),
-  }));
+  let catalogueAvailable = true;
+  const backendServices = await getPublicServices().catch((error: unknown) => {
+    console.error("Could not load the public service catalogue:", error);
+    catalogueAvailable = false;
+    return [];
+  });
+  const packageSlugs: Record<string, [string, string][]> = {
+    "01": [["specialist", "brand-starter-kit"], ["specialist", "full-brand-identity-system"]],
+    "02": [["specialist", "ten-social-graphics"], ["specialist", "content-calendar"], ["specialist", "website-copy-five-pages"]],
+    "03": [["specialist", "social-media-lite"], ["specialist", "full-social-one-platform"], ["specialist", "full-social-two-platforms"]],
+    "04": [["specialist", "paid-ads-setup"], ["specialist", "paid-ads-one-platform"], ["specialist", "paid-ads-two-platforms"]],
+    "05": [["specialist", "competitor-research-audit"], ["specialist", "customer-research-sprint"]],
+    "06": [["customer-support", "support-playbook-faq"], ["customer-support", "ongoing-support"]],
+    "07": [["specialist", "launch-campaign-operations"]],
+    "08": [["specialist", "marketing-analytics-tracking"]],
+  };
+  const dynamicServices = services.flatMap((service) => {
+    const pricing = (packageSlugs[service.number] ?? []).flatMap(([serviceSlug, packageSlug]) => {
+      const pkg = backendServices.find((item) => item.slug === serviceSlug)?.packages.find((item) => item.slug === packageSlug);
+      if (!pkg || pkg.configuration?.href !== (serviceSlug === "customer-support" ? "/services/support" : "/services/specialist")) return [];
+      const price = pkg.configuration?.displayPrice;
+      return [`${pkg.name}: ${typeof price === "string" && price.trim() ? price : "Contact us for pricing"}`];
+    });
+    return pricing.length ? [{ ...service, pricing }] : [];
+  });
+  const mappedPackages = new Set(Object.values(packageSlugs).flat().map(([serviceSlug, packageSlug]) => `${serviceSlug}/${packageSlug}`));
+  const additionalOffers = backendServices.flatMap(service => service.packages.filter(pkg =>
+    pkg.configuration?.href === "/services/specialist" && (service.slug === "customer-support" || !mappedPackages.has(`${service.slug}/${pkg.slug}`)),
+  ));
   return (
     <main>
       <SiteHeader />
@@ -217,7 +231,7 @@ export default async function SpecialistServicesPage() {
             </p>
           </div>
 
-          <p className="sprint-pricing-note">{catalogueLive ? "Prices are synced from the BuildGenie service catalogue." : "Live pricing is temporarily unavailable; saved guide prices are shown."}</p>
+          {!catalogueAvailable && <p className="sprint-pricing-note" role="status">The service catalogue is temporarily unavailable. Please contact us for current offers.</p>}
           <div className="specialist-catalogue-grid">
             {dynamicServices.map((service) => {
               const Icon = service.icon;
@@ -246,6 +260,10 @@ export default async function SpecialistServicesPage() {
               );
             })}
           </div>
+          {additionalOffers.length > 0 && <div>
+            <h3>More specialist offers</h3>
+            <ul>{additionalOffers.map(pkg => <li key={pkg.id}><strong>{pkg.name}</strong> · {typeof pkg.configuration?.displayPrice === "string" && pkg.configuration.displayPrice.trim() ? pkg.configuration.displayPrice : "Contact us for pricing"} {pkg.description && <span>— {pkg.description}</span>}</li>)}</ul>
+          </div>}
         </div>
       </section>
 

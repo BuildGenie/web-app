@@ -6,6 +6,8 @@ import { advisorLink } from "@/components/advisor-link";
 import { getPublicServices } from "@/lib/public-api";
 
 export type ServiceOffer = {
+  serviceSlug: string;
+  packageSlug: string;
   name: string;
   type: string;
   price: string;
@@ -68,20 +70,42 @@ function Footer() {
   );
 }
 
-export async function ServiceLandingPage({ config }: { config: ServicePageConfig }) {
-  const backendServices = await getPublicServices().catch(() => []);
-  const backendPackages = backendServices.flatMap((service) => service.packages ?? []);
-  const offers = config.offers.map((offer) => {
-    const match = backendPackages.find((pkg) => pkg.name.trim().toLowerCase() === offer.name.trim().toLowerCase());
-    if (!match) return offer;
-    const packageConfig = (match.configuration ?? {}) as Record<string, unknown>;
-    return {
-      ...offer,
-      price: typeof packageConfig.displayPrice === "string" ? packageConfig.displayPrice : offer.price,
-      timeline: typeof packageConfig.timeline === "string" ? packageConfig.timeline : offer.timeline,
-      description: match.description || offer.description,
-    };
+export async function ServiceLandingPage({ config, publicPath }: { config: ServicePageConfig; publicPath: string }) {
+  let catalogueAvailable = true;
+  const backendServices = await getPublicServices().catch((error: unknown) => {
+    console.error("Could not load the public service catalogue:", error);
+    catalogueAvailable = false;
+    return [];
   });
+  const offers = config.offers.flatMap((offer) => {
+    const service = backendServices.find((item) => item.slug === offer.serviceSlug);
+    const match = service?.packages.find((pkg) => pkg.slug === offer.packageSlug);
+    if (!match || match.configuration?.href !== publicPath) return [];
+    const packageConfig = (match.configuration ?? {}) as Record<string, unknown>;
+    const deliverables = packageConfig.deliverables;
+    return [{
+      ...offer,
+      name: match.name,
+      price: typeof packageConfig.displayPrice === "string" && packageConfig.displayPrice.trim() ? packageConfig.displayPrice : "Contact us for pricing",
+      timeline: typeof packageConfig.timeline === "string" && packageConfig.timeline.trim() ? packageConfig.timeline : "Timeline agreed in scope",
+      description: match.description ?? "",
+      deliverables: Array.isArray(deliverables) && deliverables.every((item) => typeof item === "string") ? deliverables : offer.deliverables,
+    }];
+  });
+  const additionalOffers = backendServices.flatMap(service => service.packages.flatMap(pkg => {
+    if (pkg.configuration?.href !== publicPath || config.offers.some(offer => offer.serviceSlug === service.slug && offer.packageSlug === pkg.slug)) return [];
+    const data = pkg.configuration;
+    const deliverables = data.deliverables;
+    return [{
+      serviceSlug: service.slug, packageSlug: pkg.slug, name: pkg.name,
+      type: pkg.billingCadence === "MONTHLY" ? "Monthly service" : "Service engagement",
+      price: typeof data.displayPrice === "string" && data.displayPrice.trim() ? data.displayPrice : "Contact us for pricing",
+      timeline: typeof data.timeline === "string" && data.timeline.trim() ? data.timeline : "Timeline agreed in scope",
+      description: pkg.description ?? service.description ?? "",
+      deliverables: Array.isArray(deliverables) && deliverables.every(item => typeof item === "string") ? deliverables : [],
+    }];
+  }));
+  offers.push(...additionalOffers);
   const displayConfig = { ...config, offers };
   return (
     <main>
@@ -124,17 +148,19 @@ export async function ServiceLandingPage({ config }: { config: ServicePageConfig
           </div>
           <div className="service-detail-offer-grid">
             {displayConfig.offers.map((offer, index) => (
-              <article className="service-detail-offer" key={offer.name}>
+              <article className="service-detail-offer" key={`${offer.serviceSlug}/${offer.packageSlug}`}>
                 <div className="service-detail-offer-top"><span>0{index + 1} / {offer.type.toUpperCase()}</span><span>{offer.timeline}</span></div>
                 <h3>{offer.name}</h3>
                 <div className="service-detail-offer-price">{offer.price}</div>
                 <p className="service-detail-offer-description">{offer.description}</p>
-                <div className="service-detail-offer-includes">WHAT&apos;S INCLUDED</div>
-                <ul>{offer.deliverables.map((item) => <li key={item}><CheckCircle2 size={16} />{item}</li>)}</ul>
+                {offer.deliverables.length > 0 && <><div className="service-detail-offer-includes">WHAT&apos;S INCLUDED</div>
+                <ul>{offer.deliverables.map((item) => <li key={item}><CheckCircle2 size={16} />{item}</li>)}</ul></>}
                 <Link href={advisorLink(displayConfig.eyebrow, offer.name)}>Request this engagement <ArrowUpRight size={15} /></Link>
               </article>
             ))}
           </div>
+          {!catalogueAvailable && <p role="status">The service catalogue is temporarily unavailable. Please contact us for current offers.</p>}
+          {catalogueAvailable && displayConfig.offers.length === 0 && <p>No offers are currently available. Please contact us to discuss your needs.</p>}
           <p className="service-detail-note">{displayConfig.note}</p>
         </div>
       </section>

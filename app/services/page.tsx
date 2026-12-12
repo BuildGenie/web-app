@@ -10,6 +10,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { LegalLinks } from "@/components/legal-links";
 import { advisorLink } from "@/components/advisor-link";
+import { getPublicServices } from "@/lib/public-api";
 
 export const metadata = {
   title: "Services | BuildGenie Labs",
@@ -130,7 +131,16 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   return <div className="eyebrow"><span className="eyebrow-line" />{children}</div>;
 }
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  let catalogueAvailable = true;
+  const catalogue = await getPublicServices().catch((error: unknown) => {
+    console.error("Could not load the public service catalogue:", error);
+    catalogueAvailable = false;
+    return [];
+  });
+  const offers = catalogue.filter(service => service.packages.length > 0);
+  const availablePaths = new Set(offers.flatMap(service => service.packages.flatMap(pkg => typeof pkg.configuration?.href === "string" ? [pkg.configuration.href] : [])));
+  const publicPaths = new Set(["/services", "/services/validate", "/services/strategy", "/services/marketing", "/services/technology", "/services/specialist", "/services/support"]);
   return (
     <main>
       <SiteHeader />
@@ -146,6 +156,36 @@ export default function ServicesPage() {
           </p>
           <div className="services-hero-meta">
             <span>THINK CLEARLY</span><i /><span>BUILD INTENTIONALLY</span><i /><span>GROW CONSISTENTLY</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="engagements section-pad" id="catalogue">
+        <div className="container">
+          <div className="section-heading">
+            <div><Eyebrow>AVAILABLE SERVICES</Eyebrow><h2>Explore the catalogue.</h2></div>
+            <p>Current packages and guide prices from our service catalogue.</p>
+          </div>
+          {!catalogueAvailable && <p role="status">The service catalogue is temporarily unavailable. Please contact us for current offers.</p>}
+          {catalogueAvailable && offers.length === 0 && <p>No offers are currently available. Please contact us to discuss your needs.</p>}
+          <div className="engagement-grid">
+            {offers.map(service => <article className="engagement-card" key={service.id}>
+              <h3>{service.name}</h3>
+              {service.description && <p>{service.description}</p>}
+              <ul>{service.packages.map(pkg => {
+                const config = pkg.configuration ?? {};
+                const href = typeof config.href === "string" && publicPaths.has(config.href) ? config.href : "/services";
+                const price = typeof config.displayPrice === "string" && config.displayPrice.trim() ? config.displayPrice : "Contact us for pricing";
+                const timeline = typeof config.timeline === "string" ? config.timeline.trim() : "";
+                const deliverables = Array.isArray(config.deliverables) && config.deliverables.every(item => typeof item === "string") ? config.deliverables : [];
+                return <li key={pkg.id}>
+                  <strong>{pkg.name}</strong> · {price}{timeline && <> · {timeline}</>}
+                  {pkg.description && <p>{pkg.description}</p>}
+                  {deliverables.length > 0 && <ul>{deliverables.map(item => <li key={item}>{item}</li>)}</ul>}
+                  {href !== "/services" && <Link href={href}>Explore <ArrowUpRight size={14}/></Link>}
+                </li>;
+              })}</ul>
+            </article>)}
           </div>
         </div>
       </section>
@@ -212,7 +252,7 @@ export default function ServicesPage() {
           </div>
 
           <div className="engagement-grid">
-            {engagementTypes.map((item) => (
+            {engagementTypes.filter((item) => availablePaths.has(item.href)).map((item) => (
               <article className="engagement-card" key={item.number}>
                 <div className="engagement-top"><span>{item.number}</span></div>
                 <h3>{item.title}</h3>
@@ -221,6 +261,7 @@ export default function ServicesPage() {
               </article>
             ))}
           </div>
+          {catalogueAvailable && availablePaths.size === 0 && <p>No engagement offers are currently available.</p>}
         </div>
       </section>
 

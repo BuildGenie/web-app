@@ -139,7 +139,7 @@ const specialists = [
     icon: Megaphone,
     title: "Social media & content",
     description:
-      "Social Media Lite is ₦50,000/month for one platform, up to eight client-supplied content items and scheduling/publishing only. Full management, including creative coordination and community activity, is scoped separately.",
+      "Social media support can include scheduling and publishing, creative coordination and community activity, depending on the agreed scope.",
     outputs: "Content calendar, copy, creative and channel reports",
   },
   {
@@ -228,28 +228,37 @@ function Footer() {
 }
 
 export default async function MarketingGrowthPage() {
-  const services = await getPublicServices().catch(() => []);
-  const packages = services.flatMap((service) => service.packages ?? []);
-  const packageBySlug = new Map(packages.map((pkg) => [pkg.slug, pkg]));
-  const displayPrice = (slug: string, fallback: string) => {
-    const pkg = packageBySlug.get(slug);
-    const config = (pkg?.configuration ?? {}) as Record<string, unknown>;
-    return typeof config.displayPrice === "string" ? config.displayPrice : fallback;
-  };
-  const displayTimeline = (slug: string, fallback: string) => {
-    const pkg = packageBySlug.get(slug);
-    const config = (pkg?.configuration ?? {}) as Record<string, unknown>;
-    return typeof config.timeline === "string" ? config.timeline : fallback;
-  };
-  const dynamicEngagements = engagements.map((item) => {
-    const slug = item.label === "Validate" ? "validate-sprint" : item.label === "Growth Strategy" ? "growth-strategy-sprint" : "go-to-market-strategy";
-    return { ...item, fee: displayPrice(slug, item.fee), timeline: displayTimeline(slug, item.timeline) };
+  let catalogueAvailable = true;
+  const services = await getPublicServices().catch((error: unknown) => {
+    console.error("Could not load the public service catalogue:", error);
+    catalogueAvailable = false;
+    return [];
   });
-  const dynamicSubscriptions = subscriptions.map((item) => {
-    const slug = item.name.toLowerCase();
-    return { ...item, fee: displayPrice(slug, item.fee) };
+  const getPackage = (serviceSlug: string, packageSlug: string) =>
+    services.find((service) => service.slug === serviceSlug)?.packages.find((pkg) => pkg.slug === packageSlug);
+  const dynamicEngagements = engagements.flatMap((item) => {
+    const [serviceSlug, packageSlug] = item.label === "Validate" ? ["validate-sprint", "validate-sprint"]
+      : item.label === "Growth Strategy" ? ["growth-strategy", "growth-strategy-sprint"] : ["go-to-market", "go-to-market-strategy"];
+    const pkg = getPackage(serviceSlug, packageSlug);
+    if (!pkg || pkg.configuration?.href !== (item.label === "Validate" ? "/services/validate" : "/services/strategy")) return [];
+    const data = pkg.configuration ?? {};
+    return [{ ...item, label: pkg.name, description: pkg.description ?? "",
+      fee: typeof data.displayPrice === "string" && data.displayPrice.trim() ? data.displayPrice : "Contact us for pricing",
+      timeline: typeof data.timeline === "string" && data.timeline.trim() ? data.timeline : "Timeline agreed in scope",
+      deliverables: Array.isArray(data.deliverables) && data.deliverables.every((value) => typeof value === "string") ? data.deliverables : item.deliverables }];
   });
-  const catalogueLive = services.length > 0;
+  const dynamicSubscriptions = subscriptions.flatMap((item) => {
+    const pkg = getPackage(item.name === "Launch" ? "launch-growth" : "growth-program", item.name.toLowerCase());
+    if (!pkg || pkg.configuration?.href !== "/services/marketing") return [];
+    const data = pkg.configuration ?? {};
+    return [{ ...item, name: pkg.name, summary: pkg.description ?? "",
+      fee: typeof data.displayPrice === "string" && data.displayPrice.trim() ? data.displayPrice : "Contact us for pricing",
+      outcomes: Array.isArray(data.deliverables) && data.deliverables.every((value) => typeof value === "string") ? data.deliverables : item.outcomes }];
+  });
+  const additionalOffers = services.flatMap(service => service.packages.filter(pkg =>
+    pkg.configuration?.href === "/services/marketing" &&
+    !((service.slug === "launch-growth" && pkg.slug === "launch") || (service.slug === "growth-program" && pkg.slug === "growth")),
+  ));
   return (
     <main>
       <SiteHeader />
@@ -325,7 +334,8 @@ export default async function MarketingGrowthPage() {
             </p>
           </div>
 
-          <p className="sprint-pricing-note">{catalogueLive ? "Guide pricing is synced from the BuildGenie service catalogue." : "Live pricing is temporarily unavailable; guide prices are shown."}</p>\n          <div className="sprint-grid">
+          {!catalogueAvailable && <p className="sprint-pricing-note" role="status">The service catalogue is temporarily unavailable. Please contact us for current offers.</p>}
+          <div className="sprint-grid">
             {dynamicEngagements.map((item) => {
               const Icon = item.icon;
               return (
@@ -380,7 +390,7 @@ export default async function MarketingGrowthPage() {
                   <span className="subscription-status">IN-HOUSE DELIVERY</span>
                 </div>
                 <h3>{plan.name}</h3>
-                <div className="subscription-price"><strong>{plan.fee}</strong><span>/ month</span></div>
+                <div className="subscription-price"><strong>{plan.fee}</strong></div>
                 <p className="subscription-capacity">{plan.capacity}</p>
                 <p className="subscription-audience">{plan.audience}</p>
                 <p className="subscription-summary">{plan.summary}</p>
@@ -404,7 +414,7 @@ export default async function MarketingGrowthPage() {
           <div className="subscription-note">
             <strong>Clear scope. Clear spend.</strong>
             <span>
-              Both plans begin with a three-month commitment and are paid monthly in advance. Save 5% with quarterly prepayment or 10% with annual prepayment. Advertising spend, creator fees, paid tools, incentives and other third-party costs are separate and approved with you before commitment. Acquisition targets are agreed from the starting baseline and channel economics, then tracked transparently; they are not unconditional guarantees of user numbers.
+              Monthly plans begin with a three-month commitment and are paid monthly in advance. Save 5% with quarterly prepayment or 10% with annual prepayment. Advertising spend, creator fees, paid tools, incentives and other third-party costs are separate and approved with you before commitment. Acquisition targets are agreed from the starting baseline and channel economics, then tracked transparently; they are not unconditional guarantees of user numbers.
             </span>
           </div>
         </div>
@@ -412,6 +422,10 @@ export default async function MarketingGrowthPage() {
 
       <section className="specialist-section section-pad">
         <div className="container">
+          {additionalOffers.length > 0 && <div className="ops-public-additional-offers">
+            <h2>More growth offers</h2>
+            <ul>{additionalOffers.map(pkg => <li key={pkg.id}><strong>{pkg.name}</strong> · {typeof pkg.configuration?.displayPrice === "string" && pkg.configuration.displayPrice.trim() ? pkg.configuration.displayPrice : "Contact us for pricing"} {pkg.description && <span>— {pkg.description}</span>}</li>)}</ul>
+          </div>}
           <div className="section-heading">
             <div>
               <Eyebrow>ON-DEMAND SPECIALIST SERVICES</Eyebrow>

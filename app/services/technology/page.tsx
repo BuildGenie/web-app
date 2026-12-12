@@ -33,16 +33,19 @@ const config: ServicePageConfig = {
   offersIntro: "Technology work is rarely one-size-fits-all. We shape the team, milestones and delivery model around what needs to be discovered, built or improved.",
   offers: [
     {
+      serviceSlug: "technology-product-development", packageSlug: "product-discovery",
       name: "Product discovery", type: "Fixed-scope sprint", price: "Custom scope", timeline: "Agreed at kickoff",
       description: "Establish the product direction and the work required before committing to a larger build.",
       deliverables: ["Product goals and user problem definition", "Requirements and feature prioritisation", "User flows and technical considerations", "Milestone plan and delivery estimate"],
     },
     {
+      serviceSlug: "technology-product-development", packageSlug: "product-design-engineering",
       name: "Product design & engineering", type: "Project or dedicated capacity", price: "Custom proposal", timeline: "Milestone-based",
       description: "Design, build and iterate on the digital product your customers and operations need.",
       deliverables: ["UX and interface design", "Web and/or mobile application development", "Backend, APIs and integrations", "Testing, release support and handover"],
     },
     {
+      serviceSlug: "technology-product-development", packageSlug: "technical-advisory",
       name: "Technical advisory", type: "Advisory engagement", price: "Scoped to requirement", timeline: "One-off or recurring",
       description: "Bring senior technical perspective to important decisions, reviews and delivery challenges.",
       deliverables: ["Architecture and codebase reviews", "Technology and infrastructure recommendations", "Engineering workflow and team guidance", "Prioritised technical action plan"],
@@ -61,4 +64,4 @@ const config: ServicePageConfig = {
   ctaText: "Tell us about your product, the problem you are solving and where you need technical support.",
   ctaLabel: "Discuss a product",
 };
-export default function TechnologyPage() { return <ServiceLandingPage config={config} />; }
+export default function TechnologyPage() { return <ServiceLandingPage config={config} publicPath="/services/technology" />; }

@@ -30,6 +30,7 @@ const config: ServicePageConfig = {
   offersHeading: "A focused sprint with a defined outcome.",
   offersIntro: "A single engagement for founders who want to test an idea, proposition or market before committing to a larger build or growth programme.",
   offers: [{
+    serviceSlug: "validate-sprint", packageSlug: "validate-sprint",
     name: "Validate Sprint", type: "One-off engagement", price: "₦250,000", timeline: "10–15 working days",
     description: "A practical validation cycle to test the riskiest assumptions and gather structured feedback from a relevant target cohort.",
     deliverables: ["Target user and assumption map", "Competitor and alternative landscape", "Problem, proposition and message testing", "Targeted outreach to up to 25 qualified product-trial participants", "Feedback synthesis and validation report", "Recommended next steps and decision points"],
@@ -47,4 +48,4 @@ const config: ServicePageConfig = {
   ctaText: "Tell us what you are testing, who you want to reach and which decision you need to make.",
   ctaLabel: "Plan a validation sprint",
 };
-export default function ValidatePage() { return <ServiceLandingPage config={config} />; }
+export default function ValidatePage() { return <ServiceLandingPage config={config} publicPath="/services/validate" />; }

@@ -31,11 +31,13 @@ const config: ServicePageConfig = {
   offersIntro: "Start with a focused growth strategy or commission a deeper go-to-market plan for a launch, new product or market entry.",
   offers: [
     {
+      serviceSlug: "growth-strategy", packageSlug: "growth-strategy-sprint",
       name: "Growth Strategy Sprint", type: "One-off engagement", price: "₦250,000", timeline: "10 working days",
       description: "A focused direction-setting engagement for teams that need to organise their growth effort around a clear customer and business objective.",
       deliverables: ["Audience segments and ideal customer profile", "Positioning and value proposition", "Messaging and channel recommendations", "90-day growth roadmap and priorities", "KPIs and measurement framework"],
     },
     {
+      serviceSlug: "go-to-market", packageSlug: "go-to-market-strategy",
       name: "Go-to-Market Strategy", type: "One-off engagement", price: "₦450,000", timeline: "15–20 working days",
       description: "A launch-ready plan for introducing a product, entering a market or coordinating an important commercial moment.",
       deliverables: ["Market and competitor analysis", "Audience, positioning and launch messaging", "Channel mix and launch sequence", "Campaign plan, budget and activity roadmap", "Measurement framework and launch priorities"],
@@ -54,4 +56,4 @@ const config: ServicePageConfig = {
   ctaText: "Share the decision you are facing and the outcome you are working towards. We will help define the right strategy engagement.",
   ctaLabel: "Discuss strategy",
 };
-export default function StrategyPage() { return <ServiceLandingPage config={config} />; }
+export default function StrategyPage() { return <ServiceLandingPage config={config} publicPath="/services/strategy" />; }
