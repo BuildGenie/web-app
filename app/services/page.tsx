@@ -8,8 +8,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
-import { LegalLinks } from "@/components/legal-links";
-import { advisorLink } from "@/components/advisor-link";
+import { SiteFooter } from "@/components/site-footer";
 import { getPublicServices } from "@/lib/public-api";
 
 export const metadata = {
@@ -273,23 +272,7 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <div className="container footer-main">
-          <div className="footer-brand-block">
-            <Link className="brand brand-light" href="/">
-              <span className="brand-mark" aria-hidden="true"><span /><span /><span /><span /></span>
-              <span className="brand-name">BuildGenie <span>Labs</span></span>
-            </Link>
-            <p>Build with clarity.<br />Grow with intent.</p>
-          </div>
-          <div className="footer-links">
-            <div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/#approach">Our approach</Link><Link href="/#ventures">Ventures</Link></div>
-            <div><span>CONNECT</span><Link href="/contact">Email us</Link><Link href={advisorLink("Start a project")}>Start a project</Link></div>
-          </div>
-          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
-        </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span><LegalLinks /><span>MADE FOR WHAT&apos;S NEXT</span></div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

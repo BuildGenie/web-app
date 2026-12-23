@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
-import { LegalLinks } from "@/components/legal-links";
+import { SiteFooter } from "@/components/site-footer";
 import { advisorLink } from "@/components/advisor-link";
 import {
   ArrowDown,
@@ -11,7 +11,6 @@ import {
   Compass,
   Layers3,
   Lightbulb,
-  MoveUpRight,
   Target,
   Workflow,
 } from "lucide-react";
@@ -348,20 +347,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <div className="container footer-main">
-          <div className="footer-brand-block">
-            <Link className="brand brand-light" href="/"><BrandMark /><span className="brand-name">BuildGenie <span>Labs</span></span></Link>
-            <p>Build with clarity.<br />Grow with intent.</p>
-          </div>
-          <div className="footer-links">
-            <div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/work">Client work</Link><Link href="#approach">Our approach</Link><Link href="/ventures">Ventures</Link></div>
-            <div><span>CONNECT</span><Link href="/contact">Email us</Link><Link href={advisorLink("Start a project")}>Start a project</Link></div>
-          </div>
-          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
-        </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span><LegalLinks /><span>MADE FOR WHAT&apos;S NEXT <MoveUpRight size={13} /></span></div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

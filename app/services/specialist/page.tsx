@@ -12,7 +12,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
-import { LegalLinks } from "@/components/legal-links";
+import { SiteFooter } from "@/components/site-footer";
 import { advisorLink } from "@/components/advisor-link";
 import { getPublicServices } from "@/lib/public-api";
 
@@ -161,10 +161,6 @@ const pricingModels = [
       "Best when you need focused expertise for a short, agreed period with a clear outcome and handover.",
   },
 ];
-
-function BrandMark() {
-  return <span className="brand-mark" aria-hidden="true"><span /><span /><span /><span /></span>;
-}
 
 export default async function SpecialistServicesPage() {
   let catalogueAvailable = true;
@@ -317,23 +313,7 @@ export default async function SpecialistServicesPage() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <div className="container footer-main">
-          <div className="footer-brand-block">
-            <Link className="brand brand-light" href="/">
-              <BrandMark />
-              <span className="brand-name">BuildGenie <span>Labs</span></span>
-            </Link>
-            <p>Build with clarity.<br />Grow with intent.</p>
-          </div>
-          <div className="footer-links">
-            <div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/services/marketing">Marketing & growth</Link><Link href="/#approach">Our approach</Link></div>
-            <div><span>CONNECT</span><Link href="/contact">Email us</Link><Link href={advisorLink("Start a project")}>Start a project</Link></div>
-          </div>
-          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
-        </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span><LegalLinks /><span>MADE FOR WHAT&apos;S NEXT</span></div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

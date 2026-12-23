@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { LegalLinks } from "@/components/legal-links";
+import { advisorLink } from "@/components/advisor-link";
 
 function BrandMark() {
   return <span className="brand-mark" aria-hidden="true"><span /><span /><span /><span /></span>;
@@ -18,15 +18,25 @@ export function SiteFooter() {
           <p>Build with clarity.<br />Grow with intent.</p>
         </div>
         <div className="footer-links">
-          <div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/work">Client work</Link><Link href="/ventures">Ventures</Link><Link href="/about">About</Link></div>
-          <div><span>CONNECT</span><Link href="/contact">Contact</Link><Link href="mailto:hello@buildgenielabs.com">Email us <ArrowUpRight size={12} /></Link></div>
+          <div>
+            <span>EXPLORE</span>
+            <Link href="/services">Services</Link>
+            <Link href="/work">Client work</Link>
+            <Link href="/ventures">Ventures</Link>
+            <Link href="/about">About</Link>
+            <Link href="/#approach">Our approach</Link>
+          </div>
+          <div>
+            <span>CONNECT</span>
+            <Link href="/contact">Contact</Link>
+            <Link href={advisorLink("Start a project")}>Start a project</Link>
+            <a href="mailto:hello@buildgenielabs.com">hello@buildgenielabs.com</a>
+          </div>
         </div>
-        <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span>
         <LegalLinks />
-        <span>MADE FOR WHAT&apos;S NEXT</span>
       </div>
     </footer>
   );
