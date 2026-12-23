@@ -41,7 +41,9 @@ export default function CookiesPage() {
             The site uses local storage to remember whether you have accepted or
             rejected optional analytics. It is not used to identify you or track
             visits across websites. The Project Advisor conversation is held in
-            page memory and is cleared when the page session ends.
+            page memory and is cleared from the browser when the page session
+            ends. If you submit an enquiry, a recent conversation excerpt is
+            saved with it; see our <Link href="/privacy">Privacy Policy</Link>.
           </p>
           <h2>2. Optional analytics</h2>
           <p>
