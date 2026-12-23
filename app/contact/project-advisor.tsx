@@ -181,7 +181,7 @@ export function ProjectAdvisor({ initialService, initialSelection }: { initialSe
     <div className="advisor-chat-shell">
       <div className="advisor-chat-content">
         {messages.length === 0 ? <div className="advisor-chat-welcome">
-          <h1>Big idea? <em>Let&apos;s talk it through.</em></h1>
+          <h1>Plan your next step. <em>Talk through the details.</em></h1>
           <p>Bring your questions, your half-formed ideas, or the thing keeping you up at night. We&apos;ll find a way forward together.</p>
           <div className="advisor-chat-suggestions">{suggestions.map((item, index) => <button key={item.title} type="button" onClick={() => send(item.prompt)}><span>{index < 2 ? <Lightbulb size={18}/> : <MessageCircle size={18}/>}</span><strong>{item.title}</strong><small>{item.prompt}</small><ArrowRight size={15}/></button>)}</div>
         </div> : <div className="advisor-chat-thread" aria-live="polite">

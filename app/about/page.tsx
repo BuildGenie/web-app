@@ -24,9 +24,6 @@ const principles = [
   { icon: Lightbulb, title: "Learn as we build", description: "We use feedback, evidence and performance to improve the work and decide what should happen next." },
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div className="eyebrow"><span className="eyebrow-line" />{children}</div>;
-}
 function BrandMark() {
   return <span className="brand-mark" aria-hidden="true"><span /><span /><span /><span /></span>;
 }
@@ -38,9 +35,8 @@ export default function AboutPage() {
       <section className="about-hero">
         <div className="container about-hero-grid">
           <div>
-            <Eyebrow>ABOUT BUILDGENIE LABS</Eyebrow>
             <h1>Built for founders.<br /><span>Committed to the work.</span></h1>
-            <p>BuildGenie Labs is a building partner for ambitious businesses. We bring together strategy, marketing, technology and execution to help founders move from a promising idea to meaningful progress.</p>
+            <p>BuildGenie Labs is a building partner for businesses. We bring together strategy, marketing, technology and execution to help founders move from an initial idea to a defined delivery plan.</p>
             <Link className="button button-orange" href={advisorLink("Start a project")}>Work with us <ArrowUpRight size={17} /></Link>
           </div>
           <div className="about-hero-art" aria-label="BuildGenie Labs connected capabilities">
@@ -54,7 +50,7 @@ export default function AboutPage() {
 
       <section className="about-belief section-pad">
         <div className="container about-belief-grid">
-          <div><Eyebrow>WHY WE EXIST</Eyebrow><h2>Good ideas are everywhere.<br /><span>Getting them moving is the hard part.</span></h2></div>
+          <div><h2>Good ideas need a clear route<br /><span>from decision to delivery.</span></h2></div>
           <div>
             <p>Founders often have to coordinate strategy, customer discovery, marketing, product development and day-to-day execution across disconnected people and providers. The gaps between those activities can slow progress and make it harder to see what is actually working.</p>
             <p>BuildGenie Labs exists to close those gaps. We combine business thinking with practical delivery, so the work stays connected to the outcome it is meant to create.</p>
@@ -65,7 +61,7 @@ export default function AboutPage() {
       <section className="about-principles section-pad">
         <div className="container">
           <div className="section-heading">
-            <div><Eyebrow>HOW WE THINK</Eyebrow><h2>Clear thinking.<br /><span>Useful work.</span></h2></div>
+            <div><h2>Clear thinking.<br /><span>Useful work.</span></h2></div>
             <p>These principles shape how we scope engagements, organise teams and make decisions with the people we work alongside.</p>
           </div>
           <div className="about-principles-grid">
@@ -83,7 +79,7 @@ export default function AboutPage() {
       <section className="about-model section-pad">
         <div className="container about-model-grid">
           <div>
-            <Eyebrow>OUR MODEL</Eyebrow><h2>One partner.<br /><span>Several ways to make progress.</span></h2>
+            <h2>One partner.<br /><span>Defined ways to work together.</span></h2>
             <p>We are not only a marketing agency and we are not a consultancy that stops at the recommendation. Our work can begin with validation or strategy, continue into marketing and growth, and extend into product, technology or specialist execution.</p>
           </div>
           <div className="about-model-list">
@@ -97,7 +93,7 @@ export default function AboutPage() {
 
       <section className="about-ventures section-pad">
         <div className="container about-ventures-inner">
-          <div><Eyebrow>BUILDER MINDSET</Eyebrow><h2>We build alongside<br /><span>the businesses we support.</span></h2>
+          <div><h2>We build alongside<br /><span>the businesses we support.</span></h2>
             <p>Our own ventures keep us close to the practical realities of building products, earning trust, finding customers and improving an experience over time.</p>
           </div>
           <div className="about-venture-links">
@@ -111,7 +107,7 @@ export default function AboutPage() {
 
       <section className="about-cta section-pad">
         <div className="container about-cta-inner">
-          <div><Eyebrow>LET&apos;S BUILD WHAT&apos;S NEXT</Eyebrow><h2>Bring us the challenge.<br /><span>Let&apos;s find the next move.</span></h2></div>
+          <div><h2>Bring us the challenge.<br /><span>Let&apos;s find the next move.</span></h2></div>
           <Link className="button button-orange" href="/contact">Start a conversation <ArrowUpRight size={17} /></Link>
         </div>
       </section>
@@ -123,7 +119,7 @@ export default function AboutPage() {
             <div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/work">Client work</Link><Link href="/ventures">Ventures</Link><Link href="/#approach">Our approach</Link></div>
             <div><span>CONNECT</span><Link href="/contact">Contact</Link><Link href="mailto:hello@buildgenielabs.com">Email us</Link></div>
           </div>
-          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders with somewhere<br />meaningful to go.</p></div>
+          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span><LegalLinks /><span>MADE FOR WHAT&apos;S NEXT</span></div>
       </footer>

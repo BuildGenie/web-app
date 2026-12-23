@@ -16,10 +16,6 @@ export const metadata = {
   },
 };
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div className="eyebrow"><span className="eyebrow-line" />{children}</div>;
-}
-
 function BrandMark() {
   return <span className="brand-mark" aria-hidden="true"><span /><span /><span /><span /></span>;
 }
@@ -37,7 +33,7 @@ export default function ProkemCaseStudyPage() {
       <SiteHeader />
       <section className="case-study-hero">
         <div className="container">
-          <div className="case-study-topline"><Eyebrow>SELECTED CLIENT WORK / 01</Eyebrow><span>BRAND · DIGITAL · COMMERCE</span></div>
+          <div className="case-study-topline"><span>BRAND · DIGITAL · COMMERCE</span></div>
           <h1>Bringing the flavours<br />of home <span>closer to customers.</span></h1>
           <p className="case-study-intro">
             For Prokem Afro-Caribbean Foods, BuildGenie delivered the brand
@@ -68,7 +64,7 @@ export default function ProkemCaseStudyPage() {
 
       <section className="case-study-context section-pad">
         <div className="container case-study-context-grid">
-          <div><Eyebrow>THE BUSINESS</Eyebrow><h2>A specialist grocer.<br /><span>A wider sense of home.</span></h2></div>
+          <div><h2>A specialist grocer.<br /><span>A wider sense of home.</span></h2></div>
           <div>
             <p>
               Prokem is an Afro-Caribbean food retailer based in Preston and
@@ -91,7 +87,7 @@ export default function ProkemCaseStudyPage() {
       <section className="case-study-work section-pad" id="the-work">
         <div className="container">
           <div className="section-heading">
-            <div><Eyebrow>WHAT BUILDGENIE DELIVERED</Eyebrow><h2>One connected brief.<br /><span>Four connected disciplines.</span></h2></div>
+            <div><h2>One connected brief.<br /><span>Four connected disciplines.</span></h2></div>
             <p>Instead of treating brand and technology as separate projects, the work connected what Prokem says, how it looks and how customers discover and buy.</p>
           </div>
           <div className="case-study-deliverables">
@@ -112,7 +108,6 @@ export default function ProkemCaseStudyPage() {
       <section className="case-study-experience section-pad">
         <div className="container case-study-experience-grid">
           <div>
-            <Eyebrow>THE DIGITAL EXPERIENCE</Eyebrow>
             <h2>From discovery<br /><span>to the doorstep.</span></h2>
             <p>
               The e-commerce journey gives shoppers a way to browse by aisle,
@@ -131,7 +126,7 @@ export default function ProkemCaseStudyPage() {
       <section className="case-study-scope section-pad">
         <div className="container">
           <div className="case-study-scope-card">
-            <div><Eyebrow>THE BUILDGENIE APPROACH</Eyebrow><h2>Position the business.<br /><span>Build the experience.</span></h2><p>Brand, messaging, design and e-commerce were developed as parts of the same customer journey.</p></div>
+            <div><h2>Position the business.<br /><span>Build the experience.</span></h2><p>Brand, messaging, design and e-commerce were developed as parts of the same customer journey.</p></div>
             <div className="case-study-scope-stamp"><BrandMark /><span>THINK<br />BUILD<br />GROW</span></div>
           </div>
         </div>
@@ -139,7 +134,7 @@ export default function ProkemCaseStudyPage() {
 
       <section className="case-study-cta section-pad">
         <div className="container case-study-cta-inner">
-          <div><Eyebrow>HAVE A CONNECTED CHALLENGE?</Eyebrow><h2>Let&apos;s bring your<br /><span>next move together.</span></h2><p>Whether you need positioning, a digital storefront or a complete product experience, start with the challenge. We&apos;ll help shape the right engagement.</p></div>
+          <div><h2>Let&apos;s bring your<br /><span>next move together.</span></h2><p>Whether you need positioning, a digital storefront or a complete product experience, start with the challenge. We&apos;ll help shape the right engagement.</p></div>
           <Link className="button button-orange" href={advisorLink("Brand, positioning & e-commerce", "Prokem case study")}>Explore your project with BuildGenie <ArrowUpRight size={17} /></Link>
         </div>
       </section>
@@ -148,7 +143,7 @@ export default function ProkemCaseStudyPage() {
         <div className="container footer-main">
           <div className="footer-brand-block"><Link className="brand brand-light" href="/"><BrandMark /><span className="brand-name">BuildGenie <span>Labs</span></span></Link><p>Build with clarity.<br />Grow with intent.</p></div>
           <div className="footer-links"><div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/about">About BuildGenie</Link></div><div><span>CONNECT</span><Link href={advisorLink("Start a project")}>Work with us</Link><Link href="mailto:hello@buildgenielabs.com">Email us</Link></div></div>
-          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders with somewhere<br />meaningful to go.</p></div>
+          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span><LegalLinks /><span>MADE FOR WHAT&apos;S NEXT</span></div>
       </footer>

@@ -15,17 +15,12 @@ export const metadata = {
   },
 };
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div className="eyebrow"><span className="eyebrow-line" />{children}</div>;
-}
-
 export default function VenturesPage() {
   return (
     <main>
       <SiteHeader />
       <section className="ventures-index-hero">
         <div className="container">
-          <Eyebrow>BUILT BY BUILDGENIE</Eyebrow>
           <h1>We don&apos;t just help<br /><span>others build.</span></h1>
           <p>We build, test, learn and grow our own ventures, too. They keep us close to the realities of creating products, serving communities and earning trust.</p>
           <div className="ventures-index-meta"><span>OUR PRODUCT VENTURES</span><span>THINK · BUILD · LEARN</span></div>
@@ -35,7 +30,7 @@ export default function VenturesPage() {
       <section className="ventures-index-list section-pad">
         <div className="container">
           <div className="ventures-index-heading">
-            <div><Eyebrow>THE VENTURE PORTFOLIO</Eyebrow><h2>Different problems.<br /><span>One builder&apos;s mindset.</span></h2></div>
+            <div><h2>Different problems.<br /><span>One builder&apos;s mindset.</span></h2></div>
             <p>Each venture has its own audience, ambition and product direction. Explore what we&apos;re building and the thinking behind it.</p>
           </div>
           <div className="ventures-index-grid">
@@ -70,8 +65,7 @@ export default function VenturesPage() {
 
       <section className="ventures-index-cta section-pad">
         <div className="container">
-          <Eyebrow>BUILD SOMETHING OF YOUR OWN</Eyebrow>
-          <h2>Have a promising idea<br /><span>you&apos;re ready to move forward?</span></h2>
+          <h2>Have an idea you want<br /><span>to validate or build?</span></h2>
           <p>Bring us the challenge. We can help you validate the opportunity, shape the strategy, build the product and find your customers.</p>
           <Link className="button button-orange" href="/contact">Talk to BuildGenie <ArrowUpRight size={16} /></Link>
         </div>

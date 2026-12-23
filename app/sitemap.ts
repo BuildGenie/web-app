@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/privacy",
     "/cookies",
+    "/terms",
   ];
 
   return routes.map((route) => ({

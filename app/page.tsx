@@ -50,7 +50,7 @@ const services = [
     title: "Execution & operations",
     href: "/services/specialist",
     description:
-      "Bring the right people, processes and specialist capabilities together to get meaningful work done.",
+      "Bring the required people, processes and specialist capabilities together for a defined engagement.",
     tags: ["Specialist services", "Customer experience", "Operations"],
   },
 ];
@@ -73,23 +73,14 @@ function BrandMark() {
   );
 }
 
-function SectionEyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="eyebrow">
-      <span className="eyebrow-line" />
-      {children}
-    </div>
-  );
-}
-
 export const metadata = {
   title: "BuildGenie Labs | Strategy, Growth, Technology & Execution",
-  description: "A hands-on building partner for ambitious founders. BuildGenie connects business strategy, marketing, technology and execution.",
+  description: "A practical building partner for founders. BuildGenie connects business strategy, marketing, technology and execution.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     title: "BuildGenie Labs | Strategy, Growth, Technology & Execution",
-    description: "A hands-on building partner for ambitious founders. BuildGenie connects business strategy, marketing, technology and execution.",
+    description: "A practical building partner for founders. BuildGenie connects business strategy, marketing, technology and execution.",
     url: "/",
   },
 };
@@ -102,10 +93,10 @@ export default function Home() {
       <section className="hero">
         <div className="hero-grid container">
           <div className="hero-copy">
-            <h1>Good ideas deserve <span>great execution.</span></h1>
+            <h1>Strategy, growth and technology <span>for founders.</span></h1>
             <p className="hero-description">
-              We help ambitious founders turn promising ideas into businesses
-              that move forward with the right strategy, growth and technology.
+              We help founders define the next step, build the right solution
+              and carry it through to market.
             </p>
             <div className="hero-actions">
               <Link href={advisorLink("Start a project")} className="button button-orange">
@@ -117,7 +108,7 @@ export default function Home() {
             </div>
             <div className="hero-footnote">
               <span className="footnote-rule" />
-              A hands-on partner for the work that matters.
+              A practical partner from first decision to delivery.
             </div>
           </div>
 
@@ -138,26 +129,25 @@ export default function Home() {
         </div>
         <div className="hero-bottom container">
           <span>STRATEGY</span><i /> <span>GROWTH</span><i /> <span>TECHNOLOGY</span><i /> <span>EXECUTION</span>
-          <span className="hero-bottom-note">From first question to meaningful progress.</span>
+          <span className="hero-bottom-note">Strategy and delivery under one partner.</span>
         </div>
       </section>
 
       <section className="intro section-pad" id="about">
         <div className="container intro-grid">
           <div>
-            <SectionEyebrow>THE BUILDGENIE IDEA</SectionEyebrow>
-            <h2>Building a business is hard.<br /><span>You shouldn&apos;t have to figure it all out alone.</span></h2>
+            <h2>Building a business requires<br /><span>decisions across many disciplines.</span></h2>
           </div>
           <div className="intro-body">
             <p>
-              The distance between a promising idea and a thriving business is
-              filled with decisions, experiments and a lot of work. Most founders
-              don&apos;t need another presentation. They need a partner who can
-              think alongside them and help make progress real.
+              Founders often need to coordinate research, product, marketing,
+              technology and operations at the same time. These areas can be
+              separated across consultants and vendors, making decisions slower
+              and more difficult to act on.
             </p>
             <p>
-              That&apos;s where we come in. BuildGenie Labs brings business thinking,
-              creative problem-solving and technical capability into one place.
+              BuildGenie Labs brings business strategy and direct delivery into
+              the same engagement.
             </p>
             <Link className="inline-link" href="#approach">Get to know our approach <ArrowUpRight size={16} /></Link>
           </div>
@@ -168,8 +158,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <SectionEyebrow>WHAT WE DO</SectionEyebrow>
-              <h2>Everything connected.<br /><span>Nothing in isolation.</span></h2>
+              <h2>Capabilities aligned<br /><span>around the work.</span></h2>
             </div>
             <p>Businesses grow when the right things work together. We bring the capabilities you need into one coordinated effort.</p>
           </div>
@@ -211,12 +200,11 @@ export default function Home() {
             <div className="growth-visual-bottom"><span>LEARN</span><span>TEST</span><span>IMPROVE</span><span>REPEAT</span></div>
           </div>
           <div className="growth-copy">
-            <SectionEyebrow>OUR CURRENT FOCUS</SectionEyebrow>
             <h2>Make growth<br /><span>less of a guessing game.</span></h2>
             <p>
               Great products still need to find their people. We help startups
               build a consistent path to discovery, adoption and retention,
-              combining clear strategy with hands-on marketing execution.
+              combining clear strategy with direct marketing execution.
             </p>
             <ul className="check-list">
               <li><CircleDot size={16} /> Validate before you scale</li>
@@ -232,8 +220,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading approach-heading">
             <div>
-              <SectionEyebrow>HOW WE WORK</SectionEyebrow>
-              <h2>Clarity first.<br /><span>Momentum always.</span></h2>
+              <h2>A clear scope.<br /><span>Regular delivery.</span></h2>
             </div>
             <p>No unnecessary complexity. We work in focused steps, keep communication open and make sure every activity connects to a business outcome.</p>
           </div>
@@ -253,8 +240,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <SectionEyebrow>SELECTED VENTURES</SectionEyebrow>
-              <h2>We believe in building.<br /><span>We do it ourselves, too.</span></h2>
+              <h2>BuildGenie also<br /><span>builds its own ventures.</span></h2>
             </div>
             <p>Our work is informed by the realities of building products, finding customers and growing businesses from the ground up.</p>
           </div>
@@ -289,7 +275,6 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <SectionEyebrow>SELECTED CLIENT WORK</SectionEyebrow>
               <h2>Brands built with intent.<br /><span>Experiences built to connect.</span></h2>
             </div>
             <p>
@@ -340,7 +325,6 @@ export default function Home() {
       <section className="belief section-pad">
         <div className="container belief-grid">
           <div>
-            <SectionEyebrow>WHY BUILDGENIE</SectionEyebrow>
             <h2>Not another vendor.<br /><span>A partner in the work.</span></h2>
             <p>We bring the perspective to ask better questions, the capability to do the work and the commitment to stay close to the outcome.</p>
           </div>
@@ -356,7 +340,6 @@ export default function Home() {
         <div className="container contact-inner">
           <div className="contact-orbit"><div /><div /><div /></div>
           <div className="contact-content">
-            <SectionEyebrow>LET&apos;S BUILD SOMETHING MEANINGFUL</SectionEyebrow>
             <h2>What are you<br /><span>working towards?</span></h2>
             <p>Tell us where you are, what you&apos;re trying to achieve and what&apos;s getting in the way. We&apos;ll take it from there.</p>
             <Link href="/contact" className="button button-orange">Start a conversation <ArrowUpRight size={17} /></Link>
@@ -375,7 +358,7 @@ export default function Home() {
             <div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/work">Client work</Link><Link href="#approach">Our approach</Link><Link href="/ventures">Ventures</Link></div>
             <div><span>CONNECT</span><Link href="/contact">Email us</Link><Link href={advisorLink("Start a project")}>Start a project</Link></div>
           </div>
-          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders with somewhere<br />meaningful to go.</p></div>
+          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span><LegalLinks /><span>MADE FOR WHAT&apos;S NEXT <MoveUpRight size={13} /></span></div>
       </footer>

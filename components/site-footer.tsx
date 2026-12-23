@@ -21,7 +21,7 @@ export function SiteFooter() {
           <div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/work">Client work</Link><Link href="/ventures">Ventures</Link><Link href="/about">About</Link></div>
           <div><span>CONNECT</span><Link href="/contact">Contact</Link><Link href="mailto:hello@buildgenielabs.com">Email us <ArrowUpRight size={12} /></Link></div>
         </div>
-        <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders with somewhere<br />meaningful to go.</p></div>
+        <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span>

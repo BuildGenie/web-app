@@ -40,10 +40,6 @@ export type ServicePageConfig = {
   ctaLabel: string;
 };
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div className="eyebrow"><span className="eyebrow-line" />{children}</div>;
-}
-
 function Footer() {
   return (
     <footer className="site-footer">
@@ -59,7 +55,7 @@ function Footer() {
           <div><span>EXPLORE</span><Link href="/services">All services</Link><Link href="/about">About BuildGenie</Link></div>
           <div><span>CONNECT</span><Link href="/contact">Email us</Link><Link href={advisorLink("Start a project")}>Start a project</Link></div>
         </div>
-        <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders with somewhere<br />meaningful to go.</p></div>
+        <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span>
@@ -112,7 +108,6 @@ export async function ServiceLandingPage({ config, publicPath }: { config: Servi
       <SiteHeader />
       <section className="service-detail-hero">
         <div className="container service-detail-hero-inner">
-          <Eyebrow>{displayConfig.eyebrow}</Eyebrow>
           <h1>{displayConfig.headline}<br /><span>{displayConfig.highlight}</span></h1>
           <p>{displayConfig.intro}</p>
           <div className="service-detail-hero-bottom">
@@ -124,7 +119,7 @@ export async function ServiceLandingPage({ config, publicPath }: { config: Servi
       <section className="service-detail-features section-pad">
         <div className="container">
           <div className="section-heading">
-            <div><Eyebrow>WHAT WE HELP YOU DO</Eyebrow><h2>{displayConfig.featuresHeading}</h2></div>
+            <div><h2>{displayConfig.featuresHeading}</h2></div>
             <p>{displayConfig.featuresIntro}</p>
           </div>
           <div className="service-detail-feature-grid">
@@ -143,7 +138,7 @@ export async function ServiceLandingPage({ config, publicPath }: { config: Servi
       <section className="service-detail-offers section-pad">
         <div className="container">
           <div className="section-heading">
-            <div><Eyebrow>WAYS TO ENGAGE</Eyebrow><h2>{displayConfig.offersHeading}</h2></div>
+            <div><h2>{displayConfig.offersHeading}</h2></div>
             <p>{displayConfig.offersIntro}</p>
           </div>
           <div className="service-detail-offer-grid">
@@ -166,7 +161,7 @@ export async function ServiceLandingPage({ config, publicPath }: { config: Servi
       </section>
       <section className="service-detail-process section-pad">
         <div className="container service-detail-process-grid">
-          <div><Eyebrow>HOW WE WORK</Eyebrow><h2>Clear steps.<br /><span>Shared ownership.</span></h2><p>We keep the work transparent, practical and connected to the outcome you need.</p></div>
+          <div><h2>Clear steps.<br /><span>Shared ownership.</span></h2><p>We keep the work transparent, practical and connected to the outcome you need.</p></div>
           <div className="service-detail-process-list">
             {displayConfig.process.map((step, index) => (
               <div key={step.title}><span>0{index + 1}</span><section><h3>{step.title}</h3><p>{step.description}</p></section></div>
@@ -177,8 +172,8 @@ export async function ServiceLandingPage({ config, publicPath }: { config: Servi
       <section className="service-detail-related section-pad">
         <div className="container">
           <div className="section-heading">
-            <div><Eyebrow>CONNECTED CAPABILITIES</Eyebrow><h2>More ways to move the work forward.</h2></div>
-            <p>Bring in another capability when it helps you make progress. We can shape the right combination around your stage and priorities.</p>
+            <div><h2>More ways to move the work forward.</h2></div>
+            <p>Bring in another capability when the work requires it. We can shape the right combination around your stage and priorities.</p>
           </div>
           <div className="service-detail-related-grid">
             {displayConfig.related.map((item) => (
@@ -191,7 +186,7 @@ export async function ServiceLandingPage({ config, publicPath }: { config: Servi
       </section>
       <section className="service-detail-cta section-pad">
         <div className="container service-detail-cta-inner">
-          <div><Eyebrow>LET&apos;S GET STARTED</Eyebrow><h2>{displayConfig.ctaTitle}<br /><span>{displayConfig.ctaHighlight}</span></h2><p>{displayConfig.ctaText}</p></div>
+          <div><h2>{displayConfig.ctaTitle}<br /><span>{displayConfig.ctaHighlight}</span></h2><p>{displayConfig.ctaText}</p></div>
           <Link className="button button-orange" href={advisorLink(displayConfig.eyebrow)}>{displayConfig.ctaLabel} <ArrowUpRight size={17} /></Link>
         </div>
       </section>

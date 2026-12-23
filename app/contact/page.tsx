@@ -45,7 +45,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/about">About us</Link><Link href="/#approach">Our approach</Link></div>
             <div><span>CONNECT</span><Link href="mailto:hello@buildgenielabs.com">Email us</Link><Link href="/contact">Project Advisor</Link></div>
           </div>
-          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders with somewhere<br />meaningful to go.</p></div>
+          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span><LegalLinks /><span>MADE FOR WHAT&apos;S NEXT</span></div>
       </footer>

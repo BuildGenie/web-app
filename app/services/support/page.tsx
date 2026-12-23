@@ -19,7 +19,7 @@ const config: ServicePageConfig = {
   highlight: "as your product grows.",
   intro: "Customer experience continues after acquisition. We help startups create responsive support operations, give customers clearer answers and turn recurring questions into product and business insight.",
   note: "Final pricing depends on channels, agreed coverage hours, ticket volume, response expectations, complexity and escalation requirements. 24/7 coverage, specialist technical support and additional languages are not included unless explicitly scoped.",
-  featuresHeading: "Support that helps customers move forward.",
+  featuresHeading: "Reliable customer support.",
   featuresIntro: "The right support setup creates consistency for customers and visibility for your team. We can establish the operation, provide ongoing support capacity or improve the feedback loop.",
   features: [
     { title: "Support workflows", description: "Set up channels, queues, ownership, escalation paths and response expectations.", icon: Workflow },

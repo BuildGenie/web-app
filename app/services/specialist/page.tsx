@@ -162,10 +162,6 @@ const pricingModels = [
   },
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div className="eyebrow"><span className="eyebrow-line" />{children}</div>;
-}
-
 function BrandMark() {
   return <span className="brand-mark" aria-hidden="true"><span /><span /><span /><span /></span>;
 }
@@ -206,7 +202,6 @@ export default async function SpecialistServicesPage() {
 
       <section className="specialist-hero">
         <div className="container specialist-hero-inner">
-          <Eyebrow>SPECIALIST SERVICES</Eyebrow>
           <h1>The right expertise<br />for <span>the work at hand.</span></h1>
           <p>
             Some challenges need a focused skill, not a full monthly programme.
@@ -223,7 +218,6 @@ export default async function SpecialistServicesPage() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>THE SERVICE CATALOGUE</Eyebrow>
               <h2>Specific skills.<br /><span>Clearly scoped outputs.</span></h2>
             </div>
             <p>
@@ -271,7 +265,6 @@ export default async function SpecialistServicesPage() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>HOW SPECIALIST WORK IS PRICED</Eyebrow>
               <h2>Pay for a defined<br /><span>piece of progress.</span></h2>
             </div>
             <p>
@@ -298,7 +291,6 @@ export default async function SpecialistServicesPage() {
       <section className="specialist-delivery section-pad">
         <div className="container specialist-delivery-grid">
           <div>
-            <Eyebrow>HOW WE STAFF THE WORK</Eyebrow>
             <h2>One accountable team.<br /><span>Specialist support by design.</span></h2>
             <p>
               BuildGenie prefers to deliver through its internal team. Where a
@@ -318,7 +310,6 @@ export default async function SpecialistServicesPage() {
       <section className="specialist-cta section-pad">
         <div className="container specialist-cta-inner">
           <div>
-            <Eyebrow>HAVE A SPECIFIC REQUIREMENT?</Eyebrow>
             <h2>Let&apos;s scope the work<br /><span>before we start.</span></h2>
             <p>Share the outcome you need. We&apos;ll come back with a practical scope and a clear commercial proposal.</p>
           </div>
@@ -339,7 +330,7 @@ export default async function SpecialistServicesPage() {
             <div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/services/marketing">Marketing & growth</Link><Link href="/#approach">Our approach</Link></div>
             <div><span>CONNECT</span><Link href="/contact">Email us</Link><Link href={advisorLink("Start a project")}>Start a project</Link></div>
           </div>
-          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders with somewhere<br />meaningful to go.</p></div>
+          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span><LegalLinks /><span>MADE FOR WHAT&apos;S NEXT</span></div>
       </footer>

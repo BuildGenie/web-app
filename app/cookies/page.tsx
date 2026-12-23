@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { PreferencesButton } from "./preferences-button";
 import { ANALYTICS_CONFIGURED } from "@/components/analytics-config";
 
@@ -16,10 +17,6 @@ export const metadata = {
   },
 };
 
-function Eyebrow() {
-  return <div className="eyebrow"><span className="eyebrow-line" />SITE PREFERENCES</div>;
-}
-
 export default function CookiesPage() {
   const analyticsConfigured = ANALYTICS_CONFIGURED;
 
@@ -28,9 +25,8 @@ export default function CookiesPage() {
       <SiteHeader />
       <section className="legal-hero">
         <div className="container">
-          <Eyebrow />
-          <h1>Your choices.<br /><span>Clearly explained.</span></h1>
-          <p>Last reviewed: 10 November 2026</p>
+          <h1>Cookies and <span>analytics</span></h1>
+          <p>Effective 24 December 2026 · Last reviewed 24 December 2026</p>
         </div>
       </section>
       <section className="legal-content section-pad">
@@ -40,13 +36,14 @@ export default function CookiesPage() {
             an account or an analytics cookie to work. Messages are sent to our
             backend and OpenAI to generate responses.
           </p>
-          <h2>Essential browser storage</h2>
+          <h2>1. Essential browser storage</h2>
           <p>
-            The site uses local browser storage to remember your optional
-            analytics choice. The advisor&apos;s conversation is held in page
-            memory and is not retained after the page session ends.
+            The site uses local storage to remember whether you have accepted or
+            rejected optional analytics. It is not used to identify you or track
+            visits across websites. The Project Advisor conversation is held in
+            page memory and is cleared when the page session ends.
           </p>
-          <h2>Optional analytics</h2>
+          <h2>2. Optional analytics</h2>
           <p>
             {analyticsConfigured
               ? "Google Tag Manager and the configured Google Analytics 4 destination are ready, but the tag manager only loads after you choose “Allow analytics”. You can reject it and still use the entire website."
@@ -54,8 +51,14 @@ export default function CookiesPage() {
           </p>
           <p>
             If analytics is enabled, it helps us understand which pages and
-            website actions are useful. The Project Advisor&apos;s message
-            contents, name and email address are not sent as analytics data.
+            interactions are useful. The provider is Google; analytics data may
+            be processed outside your country. Project Advisor message contents,
+            names and email addresses are not sent as analytics data.
+          </p>
+          <p>
+            Google Analytics 4 uses a first-party cookie or identifier. Analytics
+            loads only after consent and may retain usage information according
+            to the configured Google retention period.
           </p>
           <div className="cookie-preferences-card">
             <div>
@@ -64,7 +67,7 @@ export default function CookiesPage() {
             </div>
             {analyticsConfigured && <PreferencesButton />}
           </div>
-          <h2>Change your choice</h2>
+          <h2>3. Change or withdraw consent</h2>
           <p>
             You can accept or reject optional analytics using the preference
             panel. Your choice is saved in this browser. Clearing browser
@@ -76,6 +79,7 @@ export default function CookiesPage() {
           </div>
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }

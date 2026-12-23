@@ -172,15 +172,6 @@ const specialists = [
   },
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="eyebrow">
-      <span className="eyebrow-line" />
-      {children}
-    </div>
-  );
-}
-
 function BrandMark() {
   return (
     <span className="brand-mark" aria-hidden="true">
@@ -215,7 +206,7 @@ function Footer() {
         </div>
         <div className="footer-note">
           <span>AN INDEPENDENT BUILDING PARTNER</span>
-          <p>For founders with somewhere<br />meaningful to go.</p>
+          <p>For founders at their next<br />stage of growth.</p>
         </div>
       </div>
       <div className="container footer-bottom">
@@ -266,12 +257,11 @@ export default async function MarketingGrowthPage() {
       <section className="marketing-hero">
         <div className="container marketing-hero-grid">
           <div className="marketing-hero-copy">
-            <Eyebrow>MARKETING & GROWTH</Eyebrow>
             <h1>Get your product<br />in front of <span>the right people.</span></h1>
             <p>
               We help startups move from scattered marketing activity to a
               clearer growth system, combining customer insight, strategy and
-              hands-on execution.
+              direct execution.
             </p>
             <div className="marketing-hero-actions">
               <Link className="button button-orange" href={advisorLink("Marketing & growth")}>
@@ -308,7 +298,6 @@ export default async function MarketingGrowthPage() {
       <section className="marketing-principles section-pad">
         <div className="container marketing-principles-grid">
           <div>
-            <Eyebrow>OUR POINT OF VIEW</Eyebrow>
             <h2>Marketing should create<br /><span>momentum you can measure.</span></h2>
           </div>
           <p>
@@ -316,7 +305,7 @@ export default async function MarketingGrowthPage() {
             We connect what a business promises, who it needs to reach, how
             people experience the product and what the data tells us to do next.
             The aim is not activity for its own sake; it is better decisions and
-            meaningful customer growth.
+            measurable customer growth.
           </p>
         </div>
       </section>
@@ -325,7 +314,6 @@ export default async function MarketingGrowthPage() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>BEFORE THE MONTHLY WORK</Eyebrow>
               <h2>Get the thinking right<br /><span>before turning up the volume.</span></h2>
             </div>
             <p>
@@ -372,7 +360,6 @@ export default async function MarketingGrowthPage() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>ONGOING GROWTH PARTNERSHIP</Eyebrow>
               <h2>Consistency beats<br /><span>occasional bursts.</span></h2>
             </div>
             <p>
@@ -428,7 +415,6 @@ export default async function MarketingGrowthPage() {
           </div>}
           <div className="section-heading">
             <div>
-              <Eyebrow>ON-DEMAND SPECIALIST SERVICES</Eyebrow>
               <h2>Bring in the skill<br /><span>the work actually needs.</span></h2>
             </div>
             <p>
@@ -462,7 +448,6 @@ export default async function MarketingGrowthPage() {
       <section className="marketing-addons section-pad">
         <div className="container marketing-addons-grid">
           <div>
-            <Eyebrow>EXTEND YOUR GROWTH TEAM</Eyebrow>
             <h2>Add the support<br /><span>your next stage needs.</span></h2>
             <p>Some capabilities are best included in a monthly plan; others work better as a clearly scoped add-on. We agree the capacity and outputs before the month begins.</p>
           </div>
@@ -478,7 +463,6 @@ export default async function MarketingGrowthPage() {
       <section className="delivery-section section-pad">
         <div className="container delivery-grid">
           <div>
-            <Eyebrow>HOW WE DELIVER</Eyebrow>
             <h2>One accountable team.<br /><span>Close to the work.</span></h2>
             <p>
               Your work is led and executed by our internal team. We bring in
@@ -498,7 +482,6 @@ export default async function MarketingGrowthPage() {
       <section className="marketing-cta section-pad">
         <div className="container marketing-cta-inner">
           <div>
-            <Eyebrow>READY TO MOVE FORWARD?</Eyebrow>
             <h2>Let&apos;s make growth<br /><span>part of the plan.</span></h2>
             <p>Tell us what you&apos;re building, what you&apos;ve tried and where you&apos;d like to go next.</p>
           </div>

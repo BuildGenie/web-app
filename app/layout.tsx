@@ -19,7 +19,7 @@ const inter = Inter({
 const siteUrl = "https://buildgenielabs.com";
 const siteTitle = "BuildGenie Labs: Build with clarity. Grow with intent.";
 const siteDescription =
-  "BuildGenie Labs helps ambitious founders turn promising ideas into enduring businesses through strategy, growth, technology and execution.";
+  "BuildGenie Labs helps founders plan and deliver work across strategy, marketing, technology and operations.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

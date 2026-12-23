@@ -127,10 +127,6 @@ const engagementTypes = [
   },
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <div className="eyebrow"><span className="eyebrow-line" />{children}</div>;
-}
-
 export default async function ServicesPage() {
   let catalogueAvailable = true;
   const catalogue = await getPublicServices().catch((error: unknown) => {
@@ -147,7 +143,6 @@ export default async function ServicesPage() {
 
       <section className="services-hero">
         <div className="container services-hero-inner">
-          <Eyebrow>OUR CAPABILITIES</Eyebrow>
           <h1>From the first question<br />to <span>what comes next.</span></h1>
           <p>
             BuildGenie Labs brings strategy, marketing, technology and execution
@@ -163,7 +158,7 @@ export default async function ServicesPage() {
       <section className="engagements section-pad" id="catalogue">
         <div className="container">
           <div className="section-heading">
-            <div><Eyebrow>AVAILABLE SERVICES</Eyebrow><h2>Explore the catalogue.</h2></div>
+            <div><h2>Explore the catalogue.</h2></div>
             <p>Current packages and guide prices from our service catalogue.</p>
           </div>
           {!catalogueAvailable && <p role="status">The service catalogue is temporarily unavailable. Please contact us for current offers.</p>}
@@ -194,7 +189,6 @@ export default async function ServicesPage() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>WHAT WE CAN HELP WITH</Eyebrow>
               <h2>Connected capabilities.<br /><span>Practical outcomes.</span></h2>
             </div>
             <p>
@@ -242,7 +236,6 @@ export default async function ServicesPage() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <Eyebrow>HOW TO WORK WITH US</Eyebrow>
               <h2>Start where you are.<br /><span>Choose what you need.</span></h2>
             </div>
             <p>
@@ -268,7 +261,6 @@ export default async function ServicesPage() {
       <section className="services-cta section-pad">
         <div className="container services-cta-inner">
           <div>
-            <Eyebrow>LET&apos;S FIND THE RIGHT STARTING POINT</Eyebrow>
             <h2>Not sure what you need<br /><span>just yet?</span></h2>
             <p>
               That&apos;s a good place to start. Tell us what you&apos;re working on and
@@ -294,7 +286,7 @@ export default async function ServicesPage() {
             <div><span>EXPLORE</span><Link href="/services">Services</Link><Link href="/#approach">Our approach</Link><Link href="/#ventures">Ventures</Link></div>
             <div><span>CONNECT</span><Link href="/contact">Email us</Link><Link href={advisorLink("Start a project")}>Start a project</Link></div>
           </div>
-          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders with somewhere<br />meaningful to go.</p></div>
+          <div className="footer-note"><span>AN INDEPENDENT BUILDING PARTNER</span><p>For founders at their next<br />stage of growth.</p></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} BuildGenie Labs. All rights reserved.</span><LegalLinks /><span>MADE FOR WHAT&apos;S NEXT</span></div>
       </footer>
