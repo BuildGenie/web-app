@@ -24,6 +24,7 @@ export function SiteFooter() {
             <Link href="/work">Client work</Link>
             <Link href="/ventures">Ventures</Link>
             <Link href="/about">About</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="/#approach">Our approach</Link>
           </div>
           <div>

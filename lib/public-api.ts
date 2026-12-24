@@ -45,6 +45,28 @@ export async function getPublicServices(): Promise<PublicService[]> {
   return response.json() as Promise<PublicService[]>;
 }
 
+export type PublicBlogPost = {
+  title: string;
+  slug: string;
+  excerpt: string;
+  publishedAt: string;
+  updatedAt: string;
+};
+export type PublicBlogArticle = PublicBlogPost & { body: string };
+
+export async function getPublicBlogPosts(): Promise<PublicBlogPost[]> {
+  const response = await fetch(`${API_BASE}/public/blog`, { cache: "no-store" });
+  if (!response.ok) throw new Error("Could not load articles.");
+  return response.json() as Promise<PublicBlogPost[]>;
+}
+
+export async function getPublicBlogArticle(slug: string): Promise<PublicBlogArticle | null> {
+  const response = await fetch(`${API_BASE}/public/blog/${encodeURIComponent(slug)}`, { cache: "no-store" });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Could not load this article.");
+  return response.json() as Promise<PublicBlogArticle>;
+}
+
 export type PublicLeadInput = {
   email: string;
   contactName?: string;

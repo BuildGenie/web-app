@@ -10,6 +10,7 @@ const links = [
   { href: "/work", label: "Client work" },
   { href: "/ventures", label: "Ventures" },
   { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export function SiteHeader() {
