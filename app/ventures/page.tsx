@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Layers3 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -36,8 +37,7 @@ export default function VenturesPage() {
           <div className="ventures-index-grid">
             <Link href="/ventures/maigie" className="ventures-index-card">
               <div className="ventures-index-art maigie-index-art">
-                <div className="maigie-index-orbit one" /><div className="maigie-index-orbit two" /><div className="maigie-index-orbit three" />
-                <strong>maigie<span>.</span></strong><small>LEARNING SHOULD HAPPEN, NOT BE MANAGED.</small>
+                <Image className="maigie-logo" src="/maigie-logo.png" alt="Maigie" width={480} height={198} />
               </div>
               <div className="ventures-index-card-copy">
                 <div className="ventures-index-card-meta"><span>01 / LEARNING TECHNOLOGY</span><span>PRODUCT VENTURE</span></div>
@@ -48,8 +48,7 @@ export default function VenturesPage() {
             </Link>
             <Link href="/ventures/cakkie" className="ventures-index-card">
               <div className="ventures-index-art cakkie-index-art">
-                <div className="cakkie-index-cake"><i /><i /><i /><span>✳</span></div>
-                <strong>cakkie<span>!</span></strong><small>A COMMUNITY FOR CAKE PEOPLE</small>
+                <Image className="cakkie-logo" src="/cakkie-logo.svg" alt="Cakkie" width={300} height={150} />
               </div>
               <div className="ventures-index-card-copy">
                 <div className="ventures-index-card-meta"><span>02 / FOOD & COMMUNITY</span><span>PRODUCT VENTURE</span></div>

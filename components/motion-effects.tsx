@@ -5,13 +5,9 @@ import { usePathname } from "next/navigation";
 
 const revealSelector = [
   ".section-heading",
-  ".intro-grid",
-  ".growth-grid",
   ".step",
   ".service-card",
   ".venture-card",
-  ".client-project-card",
-  ".belief-grid",
   ".contact-inner",
   ".case-study-context-grid",
   ".case-study-deliverable",

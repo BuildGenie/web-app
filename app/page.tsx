@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { advisorLink } from "@/components/advisor-link";
@@ -7,11 +8,7 @@ import {
   ArrowUpRight,
   Blocks,
   ChartNoAxesCombined,
-  CircleDot,
   Compass,
-  Layers3,
-  Lightbulb,
-  Target,
   Workflow,
 } from "lucide-react";
 
@@ -22,7 +19,7 @@ const services = [
     title: "Strategy & direction",
     href: "/services/strategy",
     description:
-      "Make the important decisions with a clearer view of your market, customers and next move.",
+      "Understand your market, define your offer and decide what to build next.",
     tags: ["Business strategy", "Go-to-market", "Product direction"],
   },
   {
@@ -31,7 +28,7 @@ const services = [
     title: "Marketing & growth",
     href: "/services/marketing",
     description:
-      "Turn a good product into a business people discover, understand, trust and choose.",
+      "Reach the right customers with positioning, campaigns and content.",
     tags: ["User acquisition", "Growth marketing", "Brand & content"],
   },
   {
@@ -40,7 +37,7 @@ const services = [
     title: "Technology & products",
     href: "/services/technology",
     description:
-      "Shape and build useful digital products, platforms and systems that move the business forward.",
+      "Design and build digital products, websites and systems for your business.",
     tags: ["Product development", "Engineering", "AI & automation"],
   },
   {
@@ -49,107 +46,74 @@ const services = [
     title: "Execution & operations",
     href: "/services/specialist",
     description:
-      "Bring the required people, processes and specialist capabilities together for a defined engagement.",
+      "Bring in specialist support for the people, processes and work your project needs.",
     tags: ["Specialist services", "Customer experience", "Operations"],
   },
 ];
 
 const steps = [
-  ["01", "Understand", "We get close to your business, your customers and the challenge in front of you."],
-  ["02", "Find the signal", "We separate what matters from what is noise, then agree on a direction."],
-  ["03", "Make it happen", "We bring strategy and execution together, with clear ownership and momentum."],
-  ["04", "Learn and improve", "We measure what changes, learn from the market and keep moving forward."],
+  ["01", "Understand", "We learn about your business, customers and the challenge you want to solve."],
+  ["02", "Agree on a plan", "We define the priorities, scope and people needed for the work."],
+  ["03", "Build and deliver", "We carry out the work and keep you informed as it progresses."],
+  ["04", "Review and improve", "We review the work with you and agree on what comes next."],
 ];
-
-function BrandMark() {
-  return (
-    <span className="brand-mark" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-      <span />
-    </span>
-  );
-}
 
 export const metadata = {
   title: "BuildGenie Labs | Strategy, Growth, Technology & Execution",
-  description: "A practical building partner for founders. BuildGenie connects business strategy, marketing, technology and execution.",
+  description: "BuildGenie Labs helps founders plan, build and launch with strategy, marketing and technology in one team.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     title: "BuildGenie Labs | Strategy, Growth, Technology & Execution",
-    description: "A practical building partner for founders. BuildGenie connects business strategy, marketing, technology and execution.",
+    description: "BuildGenie Labs helps founders plan, build and launch with strategy, marketing and technology in one team.",
     url: "/",
   },
 };
 
 export default function Home() {
   return (
-    <main>
+    <main className="home-page">
       <SiteHeader />
 
       <section className="hero">
         <div className="hero-grid container">
           <div className="hero-copy">
-            <h1>Strategy, growth and technology <span>for founders.</span></h1>
+            <h1>A team to plan, build and <span>grow your business.</span></h1>
             <p className="hero-description">
-              We help founders define the next step, build the right solution
-              and carry it through to market.
+              We help founders plan, build and launch. From business strategy
+              and branding to websites, products and marketing, we bring the
+              work together in one team.
             </p>
             <div className="hero-actions">
               <Link href={advisorLink("Start a project")} className="button button-orange">
-                Build with us <ArrowUpRight size={17} />
+                Discuss your project <ArrowUpRight size={17} />
               </Link>
               <Link href="#what-we-do" className="text-link">
                 Explore what we do <ArrowDown size={16} />
               </Link>
             </div>
-            <div className="hero-footnote">
-              <span className="footnote-rule" />
-              A practical partner from first decision to delivery.
-            </div>
           </div>
 
-          <div className="hero-art" aria-label="Abstract illustration representing connected business capabilities">
-            <div className="art-orbit orbit-one" />
-            <div className="art-orbit orbit-two" />
-            <div className="art-orbit orbit-three" />
-            <div className="art-core">
-              <BrandMark />
-              <span>BUILD<br />WHAT&apos;S NEXT</span>
+          <article className="hero-project" id="clients">
+            <p className="hero-project-label">Featured client work</p>
+            <h2>Prokem Afro-Caribbean Foods</h2>
+            <p>
+              For this Afro-Caribbean food retailer, we brought brand identity,
+              messaging and an online storefront together for customers across
+              the UK.
+            </p>
+            <div className="hero-project-tags">
+              <span>Brand identity</span>
+              <span>Website</span>
+              <span>E-commerce</span>
             </div>
-            <div className="orbit-node node-strategy"><Compass size={19} /><span>Strategy</span></div>
-            <div className="orbit-node node-growth"><ChartNoAxesCombined size={19} /><span>Growth</span></div>
-            <div className="orbit-node node-tech"><Blocks size={19} /><span>Technology</span></div>
-            <div className="orbit-node node-execution"><Workflow size={19} /><span>Execution</span></div>
-            <div className="art-caption"><span /> ONE CONNECTED PARTNER</div>
-          </div>
-        </div>
-        <div className="hero-bottom container">
-          <span>STRATEGY</span><i /> <span>GROWTH</span><i /> <span>TECHNOLOGY</span><i /> <span>EXECUTION</span>
-          <span className="hero-bottom-note">Strategy and delivery under one partner.</span>
-        </div>
-      </section>
-
-      <section className="intro section-pad" id="about">
-        <div className="container intro-grid">
-          <div>
-            <h2>Building a business requires<br /><span>decisions across many disciplines.</span></h2>
-          </div>
-          <div className="intro-body">
-            <p>
-              Founders often need to coordinate research, product, marketing,
-              technology and operations at the same time. These areas can be
-              separated across consultants and vendors, making decisions slower
-              and more difficult to act on.
-            </p>
-            <p>
-              BuildGenie Labs brings business strategy and direct delivery into
-              the same engagement.
-            </p>
-            <Link className="inline-link" href="#approach">Get to know our approach <ArrowUpRight size={16} /></Link>
-          </div>
+            <div className="hero-project-links">
+              <Link href="/work/prokem">Read the case study <ArrowUpRight size={16} /></Link>
+              <a href="https://prokemfoods.co.uk/" target="_blank" rel="noreferrer">
+                Visit Prokem <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -157,9 +121,9 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <h2>Capabilities aligned<br /><span>around the work.</span></h2>
+              <h2>What we can<br /><span>help you do.</span></h2>
             </div>
-            <p>Businesses grow when the right things work together. We bring the capabilities you need into one coordinated effort.</p>
+            <p>Choose the support your business needs, from a focused project to work across several disciplines.</p>
           </div>
           <div className="service-grid">
             {services.map((service) => {
@@ -176,7 +140,7 @@ export default function Home() {
                     {service.tags.map((tag) => <span key={tag}>{tag}</span>)}
                   </div>
                   <Link href={service.href} className="card-link" aria-label={`Explore ${service.title}`}>
-                    Explore capability <ArrowUpRight size={16} />
+                    Explore service <ArrowUpRight size={16} />
                   </Link>
                 </article>
               );
@@ -185,43 +149,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="growth-band">
-        <div className="container growth-grid">
-          <div className="growth-visual">
-            <div className="growth-visual-top"><span>GROWTH IS A SYSTEM</span><span>BG / 01</span></div>
-            <div className="growth-bars">
-              <div className="bar bar-one"><span>01</span></div>
-              <div className="bar bar-two"><span>02</span></div>
-              <div className="bar bar-three"><span>03</span></div>
-              <div className="bar bar-four"><span>04</span></div>
-              <div className="bar bar-five"><span>05</span></div>
-            </div>
-            <div className="growth-visual-bottom"><span>LEARN</span><span>TEST</span><span>IMPROVE</span><span>REPEAT</span></div>
-          </div>
-          <div className="growth-copy">
-            <h2>Make growth<br /><span>less of a guessing game.</span></h2>
-            <p>
-              Great products still need to find their people. We help startups
-              build a consistent path to discovery, adoption and retention,
-              combining clear strategy with direct marketing execution.
-            </p>
-            <ul className="check-list">
-              <li><CircleDot size={16} /> Validate before you scale</li>
-              <li><CircleDot size={16} /> Build a repeatable acquisition engine</li>
-              <li><CircleDot size={16} /> Turn customer insight into better decisions</li>
-            </ul>
-            <Link href="/services/marketing" className="button button-orange">Explore growth services <ArrowUpRight size={17} /></Link>
-          </div>
-        </div>
-      </section>
-
       <section className="approach section-pad" id="approach">
         <div className="container">
           <div className="section-heading approach-heading">
             <div>
-              <h2>A clear scope.<br /><span>Regular delivery.</span></h2>
+              <h2>How we<br /><span>work together.</span></h2>
             </div>
-            <p>No unnecessary complexity. We work in focused steps, keep communication open and make sure every activity connects to a business outcome.</p>
+            <p>Every engagement starts with your goals. Together, we agree on the scope and keep you involved throughout the work.</p>
           </div>
           <div className="steps-grid">
             {steps.map(([number, title, description]) => (
@@ -247,94 +181,23 @@ export default function Home() {
             <article className="venture-card venture-maigie">
               <div className="venture-top"><span>01 / LEARNING TECHNOLOGY</span><span className="venture-arrow"><ArrowUpRight size={19} /></span></div>
               <div className="venture-art maigie-art">
-                <div className="maigie-orb orb-a" /><div className="maigie-orb orb-b" /><div className="maigie-orb orb-c" />
-                <span className="maigie-word">maigie<span>.</span></span>
-                <span className="maigie-caption">LEARNING THAT MOVES WITH YOU</span>
+                <Image className="maigie-logo" src="/maigie-logo.png" alt="Maigie" width={480} height={198} />
               </div>
-              <div className="venture-info"><div><h3>Maigie</h3><p>An intelligent learning environment designed to keep learning moving.</p></div><span>PRODUCT VENTURE</span></div>
+              <div className="venture-info"><div><h3>Maigie</h3><p>A learning platform designed to support learners as they progress.</p></div><span>PRODUCT VENTURE</span></div>
               <Link className="venture-explore-link" href="/ventures/maigie">Explore Maigie <ArrowUpRight size={15} /></Link>
             </article>
             <article className="venture-card venture-cakkie">
               <div className="venture-top"><span>02 / FOOD & COMMUNITY</span><span className="venture-arrow"><ArrowUpRight size={19} /></span></div>
               <div className="venture-art cakkie-art">
-                <div className="cake-shape"><div /><div /><div /></div>
-                <span className="cakkie-word">cakkie<span>!</span></span>
-                <span className="cakkie-caption">A LITTLE MORE ICING, A LOT MORE COMMUNITY</span>
+                <Image className="cakkie-logo" src="/cakkie-logo.svg" alt="Cakkie" width={300} height={150} />
               </div>
               <div className="venture-info"><div><h3>Cakkie</h3><p>A social platform bringing cake enthusiasts and creators together.</p></div><span>PRODUCT VENTURE</span></div>
               <Link className="venture-explore-link" href="/ventures/cakkie">Explore Cakkie <ArrowUpRight size={15} /></Link>
             </article>
           </div>
-          <div className="venture-index-actions"><p className="venture-disclaimer">These are BuildGenie-led ventures, included to show our builder mindset, not presented as commissioned client work.</p><Link className="inline-link" href="/ventures">Explore all ventures <ArrowUpRight size={16} /></Link></div>
+          <div className="venture-index-actions"><p className="venture-disclaimer">These are BuildGenie-led ventures, not commissioned client work.</p><Link className="inline-link" href="/ventures">Explore all ventures <ArrowUpRight size={16} /></Link></div>
         </div>
       </section>
-
-
-      <section className="client-work section-pad" id="clients">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <h2>Brands built with intent.<br /><span>Experiences built to connect.</span></h2>
-            </div>
-            <p>
-              We work with ambitious businesses to shape how they show up,
-              communicate their value and serve customers through thoughtful
-              digital experiences.
-            </p>
-          </div>
-
-          <article className="client-project-card">
-            <div className="client-project-art" aria-label="Prokem Afro-Caribbean Foods featured client project">
-              <span className="client-project-category">AFRO · CARIBBEAN · FOOD SUPPLIES</span>
-              <div className="client-project-wordmark">prokem<span>.</span></div>
-              <span className="client-project-art-note">THE FLAVOURS OF HOME,<br />DELIVERED ACROSS THE UK</span>
-              <span className="client-project-art-index">BG / CLIENT 01</span>
-            </div>
-            <div className="client-project-content">
-              <div className="client-project-meta">
-                <span>01 / FOOD & E-COMMERCE</span>
-                <span>CLIENT PROJECT</span>
-              </div>
-              <h3>Prokem Afro-Caribbean Foods</h3>
-              <p>
-                An Afro-Caribbean food retailer bringing authentic ingredients
-                and pantry essentials to customers across the United Kingdom.
-              </p>
-              <div className="client-project-deliveries">
-                <span>WHAT WE DELIVERED</span>
-                <div><i>01</i><strong>Branding & brand identity</strong></div>
-                <div><i>02</i><strong>Brand positioning & messaging</strong></div>
-                <div><i>03</i><strong>Website design & development</strong></div>
-                <div><i>04</i><strong>E-commerce platform development</strong></div>
-              </div>
-              <div className="client-project-actions">
-                <Link href="/work/prokem">
-                  Read the case study <ArrowUpRight size={16} />
-                </Link>
-                <a href="https://prokemfoods.co.uk/" target="_blank" rel="noreferrer">
-                  Visit Prokem <ArrowUpRight size={16} />
-                </a>
-              </div>
-            </div>
-          </article>
-          <div className="client-work-index-link"><Link className="inline-link" href="/work">Explore selected client work <ArrowUpRight size={16} /></Link></div>
-        </div>
-      </section>
-
-      <section className="belief section-pad">
-        <div className="container belief-grid">
-          <div>
-            <h2>Not another vendor.<br /><span>A partner in the work.</span></h2>
-            <p>We bring the perspective to ask better questions, the capability to do the work and the commitment to stay close to the outcome.</p>
-          </div>
-          <div className="belief-points">
-            <div><Target size={19} /><span><b>Outcome-minded</b>Work tied to what matters.</span></div>
-            <div><Layers3 size={19} /><span><b>Connected capability</b>Strategy and execution together.</span></div>
-            <div><Lightbulb size={19} /><span><b>Built to learn</b>Progress through real feedback.</span></div>
-          </div>
-        </div>
-      </section>
-
       <section className="contact section-pad" id="contact">
         <div className="container contact-inner">
           <div className="contact-orbit"><div /><div /><div /></div>

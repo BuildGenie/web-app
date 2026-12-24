@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, Compass, Users } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -26,10 +27,7 @@ function VentureArtwork({ venture }: { venture: VentureDetail }) {
   if (venture.visual === "maigie") {
     return (
       <div className="venture-detail-art maigie-detail-art" aria-label="Maigie venture artwork">
-        <div className="maigie-detail-orbit orbit-one" />
-        <div className="maigie-detail-orbit orbit-two" />
-        <div className="maigie-detail-orbit orbit-three" />
-        <div className="maigie-detail-core"><span>maigie<span>.</span></span><small>LEARNING SHOULD HAPPEN, NOT BE MANAGED.</small></div>
+        <Image className="maigie-logo" src="/maigie-logo.png" alt="Maigie" width={480} height={198} />
         <span className="venture-art-index">BG VENTURE / {venture.number}</span>
       </div>
     );
@@ -37,9 +35,7 @@ function VentureArtwork({ venture }: { venture: VentureDetail }) {
 
   return (
     <div className="venture-detail-art cakkie-detail-art" aria-label="Cakkie venture artwork">
-      <div className="cakkie-detail-cake"><i /><i /><i /><span>✳</span></div>
-      <strong>cakkie<span>!</span></strong>
-      <small>A COMMUNITY FOR CAKE PEOPLE</small>
+      <Image className="cakkie-logo" src="/cakkie-logo.svg" alt="Cakkie" width={300} height={150} />
       <span className="venture-art-index">BG VENTURE / {venture.number}</span>
     </div>
   );

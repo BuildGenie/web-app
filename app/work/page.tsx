@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Layers3, ShoppingBag, Target, Workflow } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -38,10 +39,7 @@ export default function WorkPage() {
         <div className="container">
           <article className="work-featured-card">
             <div className="work-featured-art">
-              <span>AFRO · CARIBBEAN · FOOD SUPPLIES</span>
-              <strong>prokem<span>.</span></strong>
-              <small>THE FLAVOURS OF HOME, DELIVERED ACROSS THE UK</small>
-              <i>BUILDGENIE LABS / CLIENT PROJECT 001</i>
+              <Image src="/prokem-social-image.png" alt="Prokem Afro-Caribbean Foods: Authentic Flavours, Delivered" width={1344} height={768} />
             </div>
             <div className="work-featured-copy">
               <div className="work-featured-topline"><span>01 / FOOD & E-COMMERCE</span><span>FEATURED CASE STUDY</span></div>
