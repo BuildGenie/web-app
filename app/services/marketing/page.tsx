@@ -97,7 +97,7 @@ const subscriptions = [
     capacity: "One product · one audience · up to two channels",
     audience: "For startups building their first repeatable acquisition motion",
     summary:
-      "A focused monthly programme that helps you get in front of the right people, bring them into the product and learn from their response.",
+      "A practical monthly plan to help one product reach the right audience, attract users and learn from what they do.",
     outcomes: [
       "Monthly growth plan and campaign calendar",
       "Execution across an agreed channel mix",
@@ -114,7 +114,7 @@ const subscriptions = [
     capacity: "Up to two audience segments · up to three channels",
     audience: "For products with early traction ready to improve and expand",
     summary:
-      "A broader growth partnership that builds on what is already working and improves the full path from first touch to retained customer.",
+      "For products with some traction, this plan looks beyond getting attention. We'll work on acquisition, activation and retention so more of the right people get value from the product.",
     outcomes: [
       "Multi-channel growth roadmap and prioritisation",
       "Campaign planning, execution and optimisation",
@@ -213,9 +213,10 @@ export default async function MarketingGrowthPage() {
           <div className="marketing-hero-copy">
             <h1>Get your product<br />in front of <span>the right people.</span></h1>
             <p>
-              We help startups move from scattered marketing activity to a
-              clearer growth system, combining customer insight, strategy and
-              direct execution.
+              If marketing feels like a lot of activity without enough to show for it,
+              let's take a closer look. We help startups understand who they're
+              trying to reach, what will get their attention and which activities
+              are worth doing consistently.
             </p>
             <div className="marketing-hero-actions">
               <Link className="button button-orange" href={advisorLink("Marketing & growth")}>
@@ -255,11 +256,10 @@ export default async function MarketingGrowthPage() {
             <h2>Marketing should create<br /><span>momentum you can measure.</span></h2>
           </div>
           <p>
-            We don&apos;t treat marketing as a list of posts or isolated campaigns.
-            We connect what a business promises, who it needs to reach, how
-            people experience the product and what the data tells us to do next.
-            The aim is not activity for its own sake; it is better decisions and
-            measurable customer growth.
+            More posts don't automatically mean more customers. We look at the whole
+            journey: what you're promising, who needs it, how people find you and
+            what happens after they arrive. Then we focus the work on the things
+            most likely to move the business forward.
           </p>
         </div>
       </section>
@@ -271,8 +271,8 @@ export default async function MarketingGrowthPage() {
               <h2>Get the thinking right<br /><span>before turning up the volume.</span></h2>
             </div>
             <p>
-              These focused engagements help establish what to say, who to
-              reach and which assumptions deserve to be tested first.
+              Before spending more on campaigns, get clear on the audience, the offer
+              and the message. These projects help you do that.
             </p>
           </div>
 
@@ -314,12 +314,12 @@ export default async function MarketingGrowthPage() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <h2>Consistency beats<br /><span>occasional bursts.</span></h2>
+              <h2>Make marketing a habit,<br /><span>not a last-minute scramble.</span></h2>
             </div>
             <p>
-              Monthly subscriptions give your business a consistent team,
-              operating rhythm and set of deliverables, without having to
-              assemble a marketing department from scratch.
+              With a monthly plan, you get people who know the product, a clear plan for
+              the month and work that keeps moving. You don't have to build a
+              marketing team before you're ready.
             </p>
           </div>
 
