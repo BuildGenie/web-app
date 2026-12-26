@@ -17,10 +17,10 @@ const config: ServicePageConfig = {
   eyebrow: "STRATEGISE",
   headline: "Choose a clear direction",
   highlight: "and know what comes next.",
-  intro: "Good strategy connects the opportunity, the customer and the work required to win. We help founders make deliberate choices about positioning, priorities, channels and the path to market.",
+  intro: "When there are too many possible directions, a clear plan helps. We work with you to understand the market, choose who to focus on, sharpen your offer and decide what to do first.",
   note: "Strategy engagements are fixed-scope projects. Any primary research, paid data, media, production or third-party costs required beyond the agreed scope are proposed separately. Final scope, review rounds and timeline are confirmed before kickoff.",
   featuresHeading: "Make the important choices with confidence.",
-  featuresIntro: "Strategy should make decisions easier and execution more focused. Our work turns market and customer context into a practical plan your team can act on.",
+  featuresIntro: "A strategy is only useful if your team can act on it. We'll turn what we learn about your customers and market into priorities, choices and a plan you can put to work.",
   features: [
     { title: "Positioning and proposition", description: "Clarify who you serve, the value you offer and why customers should choose you.", icon: Target },
     { title: "Audience and market focus", description: "Prioritise segments, understand alternatives and identify the strongest opportunities.", icon: Compass },
@@ -28,32 +28,32 @@ const config: ServicePageConfig = {
     { title: "Growth priorities and measures", description: "Set a focused roadmap with practical KPIs, experiments and review points.", icon: ChartNoAxesCombined },
   ],
   offersHeading: "Choose the strategy engagement you need.",
-  offersIntro: "Start with a focused growth strategy or commission a deeper go-to-market plan for a launch, new product or market entry.",
+  offersIntro: "You might need to get your growth efforts organised, or plan a launch from the ground up. We'll scope the work around the decision you're facing.",
   offers: [
     {
       serviceSlug: "growth-strategy", packageSlug: "growth-strategy-sprint",
       name: "Growth Strategy Sprint", type: "One-off engagement", price: "₦250,000", timeline: "10 working days",
-      description: "A focused direction-setting engagement for teams that need to organise their growth effort around a clear customer and business objective.",
+      description: "For teams that know they need to grow but want a clearer view of who to reach, what to say and where to focus.",
       deliverables: ["Audience segments and ideal customer profile", "Positioning and value proposition", "Messaging and channel recommendations", "90-day growth roadmap and priorities", "KPIs and measurement framework"],
     },
     {
       serviceSlug: "go-to-market", packageSlug: "go-to-market-strategy",
       name: "Go-to-Market Strategy", type: "One-off engagement", price: "₦450,000", timeline: "15–20 working days",
-      description: "A launch-ready plan for introducing a product, entering a market or coordinating an important commercial moment.",
+      description: "For a new product, a new market or a launch that needs more than a last-minute campaign.",
       deliverables: ["Market and competitor analysis", "Audience, positioning and launch messaging", "Channel mix and launch sequence", "Campaign plan, budget and activity roadmap", "Measurement framework and launch priorities"],
     },
   ],
   process: [
-    { title: "Understand the context", description: "Review your business model, product, customer evidence, goals and existing constraints." },
-    { title: "Make the strategic choices", description: "Develop positioning, audience focus, channel priorities and a plan of action." },
-    { title: "Turn the plan into work", description: "Present the roadmap, measures and immediate next steps, with execution options where useful." },
+    { title: "Understand the context", description: "First, we'll understand the business, what you know about your customers and the limits we're working within." },
+    { title: "Make the strategic choices", description: "We'll make the key choices together: who to focus on, how to position the offer and which channels deserve attention." },
+    { title: "Turn the plan into work", description: "You'll leave with a practical roadmap, ways to measure progress and clear next steps. If you need help putting the plan into action, we'll discuss that too." },
   ],
   related: [
     { title: "Idea validation", description: "Test assumptions before locking in the strategy.", href: "/services/validate" },
     { title: "Marketing & growth", description: "Execute campaigns and build momentum.", href: "/services/marketing" },
   ],
   ctaTitle: "Move from scattered ideas", ctaHighlight: "to a focused plan.",
-  ctaText: "Share the decision you are facing and the outcome you are working towards. We will help define the right strategy engagement.",
+  ctaText: "Tell us what decision you're trying to make and what a good outcome would look like. We'll help you work out the right place to start.",
   ctaLabel: "Discuss strategy",
 };
 export default function StrategyPage() { return <ServiceLandingPage config={config} publicPath="/services/strategy" />; }
