@@ -80,10 +80,7 @@ export default function Home() {
           <div className="hero-copy">
             <h1>Good businesses need more than good ideas. <span>They need people who can make things happen.</span></h1>
             <p className="hero-description">
-              We work with founders and businesses to figure out what comes next, build
-              what they need and get it in front of the right people. From the
-              first business decision to the product, technology and marketing
-              behind it, we&apos;re here to help move things forward.
+              We help founders and businesses turn priorities into progress — through strategy, marketing, technology and delivery.
             </p>
             <div className="hero-actions">
               <Link href={advisorLink("Start a project")} className="button button-orange">
@@ -123,7 +120,7 @@ export default function Home() {
             <div>
               <h2>What we can<br /><span>help you do.</span></h2>
             </div>
-            <p>Every business has a different problem to solve. You might need a clearer plan, more customers, a digital product or help getting the day-to-day work done. We can take on one part or work alongside you across several.</p>
+            <p>From a clearer plan to more customers or a digital product, bring us the challenge. We’ll agree the work that will make a difference.</p>
           </div>
           <div className="service-grid">
             {services.map((service) => {
@@ -155,7 +152,7 @@ export default function Home() {
             <div>
               <h2>How we<br /><span>work together.</span></h2>
             </div>
-            <p>We start by listening. Once we understand what you&apos;re trying to achieve, we&apos;ll agree on the work, who is responsible and how we&apos;ll know it&apos;s moving in the right direction. You&apos;ll know what&apos;s happening and what comes next.</p>
+            <p>We agree the outcome, scope and responsibilities up front, then keep you close to progress and decisions.</p>
           </div>
           <div className="steps-grid">
             {steps.map(([number, title, description]) => (
@@ -175,7 +172,7 @@ export default function Home() {
             <div>
               <h2>BuildGenie also<br /><span>builds its own ventures.</span></h2>
             </div>
-            <p>We&apos;re building our own products, too. That means we know the decisions, setbacks and small wins that come with turning an idea into something people use.</p>
+            <p>We build products ourselves, so we understand the decisions and trade-offs involved in taking an idea to market.</p>
           </div>
           <div className="venture-grid">
             <article className="venture-card venture-maigie">
@@ -203,7 +200,7 @@ export default function Home() {
           <div className="contact-orbit"><div /><div /><div /></div>
           <div className="contact-content">
             <h2>What are you<br /><span>working towards?</span></h2>
-            <p>Tell us what you&apos;re working on, what you&apos;d like to change and what&apos;s making it difficult. We&apos;ll listen, ask a few questions and help you work out a sensible next step.</p>
+            <p>Tell us what you’re building and where you’re stuck. We’ll help you identify a practical next step.</p>
             <Link href="/contact" className="button button-orange">Start a conversation <ArrowUpRight size={17} /></Link>
           </div>
           <div className="contact-side-note">GOOD THINGS<br />GET BUILT<br /><span>TOGETHER.</span></div>
