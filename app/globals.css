@@ -1478,3 +1478,12 @@ button:focus-visible {
   .engagement-card .catalogue-card-heading h3 { margin-top: 0; font-size: 20px; }
   .catalogue-package ul { grid-template-columns: 1fr; }
 }
+
+
+/* Keep specialist work as a full-width final catalogue section. */
+.engagement-card-specialist {
+  grid-column: 1 / -1;
+}
+@media (max-width: 720px) {
+  .engagement-card-specialist { grid-column: auto; }
+}
