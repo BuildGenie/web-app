@@ -132,7 +132,7 @@ export default function ProkemCaseStudyPage() {
 
       <section className="case-study-cta section-pad">
         <div className="container case-study-cta-inner">
-          <div><h2>Let&apos;s bring your<br /><span>next move together.</span></h2><p>Need help with your brand, website or online shop? Tell us what you're trying to achieve and we'll work out what kind of support makes sense.</p></div>
+          <div><h2>Let&apos;s bring your<br /><span>next move together.</span></h2><p>Need help with your brand, website or online shop? Tell us what you&apos;re trying to achieve and we&apos;ll work out what kind of support makes sense.</p></div>
           <Link className="button button-orange" href={advisorLink("Brand, positioning & e-commerce", "Prokem case study")}>Explore your project with BuildGenie <ArrowUpRight size={17} /></Link>
         </div>
       </section>
