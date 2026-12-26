@@ -200,9 +200,9 @@ export default async function SpecialistServicesPage() {
         <div className="container specialist-hero-inner">
           <h1>The right expertise<br />for <span>the work at hand.</span></h1>
           <p>
-            Sometimes you don't need a full programme. You just need a designer, a
+            Sometimes you don&apos;t need a full programme. You just need a designer, a
             researcher, a campaign specialist or someone to take a specific piece
-            of work off your plate. We'll agree the brief and deliverable before
+            of work off your plate. We&apos;ll agree the brief and deliverable before
             we start.
           </p>
           <div className="specialist-hero-note">
@@ -218,7 +218,7 @@ export default async function SpecialistServicesPage() {
               <h2>Specific skills.<br /><span>Clearly scoped outputs.</span></h2>
             </div>
             <p>
-              The prices below are guide rates in naira. Tell us what you need and we'll confirm exactly what's included, how long it will take, how feedback will work and what it will cost before you commit.
+              The prices below are guide rates in naira. Tell us what you need and we&apos;ll confirm exactly what&apos;s included, how long it will take, how feedback will work and what it will cost before you commit.
             </p>
           </div>
 
@@ -265,8 +265,8 @@ export default async function SpecialistServicesPage() {
               <h2>Pay for a defined<br /><span>piece of progress.</span></h2>
             </div>
             <p>
-              Not every job needs a monthly retainer. We'll agree a payment model that
-              makes sense for the work, whether that's one defined project or
+              Not every job needs a monthly retainer. We&apos;ll agree a payment model that
+              makes sense for the work, whether that&apos;s one defined project or
               support you need every month.
             </p>
           </div>
@@ -292,8 +292,8 @@ export default async function SpecialistServicesPage() {
             <h2>One accountable team.<br /><span>Specialist support by design.</span></h2>
             <p>
               Our own team leads the work and stays responsible for delivery. If a project
-              needs a specialist skill we don't have in-house, we'll bring in the
-              right person and manage the work with them. You'll still have one
+              needs a specialist skill we don&apos;t have in-house, we&apos;ll bring in the
+              right person and manage the work with them. You&apos;ll still have one
               clear point of contact.
             </p>
           </div>
@@ -309,7 +309,7 @@ export default async function SpecialistServicesPage() {
         <div className="container specialist-cta-inner">
           <div>
             <h2>Let&apos;s scope the work<br /><span>before we start.</span></h2>
-            <p>Tell us what needs doing and what a good result looks like. We'll come back with a clear scope, timeline and price.</p>
+            <p>Tell us what needs doing and what a good result looks like. We&apos;ll come back with a clear scope, timeline and price.</p>
           </div>
           <Link className="button button-orange" href={advisorLink("Specialist services")}>Request a proposal <ArrowUpRight size={17} /></Link>
         </div>
