@@ -37,9 +37,9 @@ export default function ProkemCaseStudyPage() {
           <div className="case-study-topline"><span>BRAND · DIGITAL · COMMERCE</span></div>
           <h1>Bringing the flavours<br />of home <span>closer to customers.</span></h1>
           <p className="case-study-intro">
-            For Prokem Afro-Caribbean Foods, BuildGenie delivered the brand
-            identity, positioning, website and e-commerce platform as one
-            connected customer experience.
+            We worked with Prokem Afro-Caribbean Foods on its brand identity, positioning,
+            website and online shop. The aim was simple: make the business easier
+            to recognise and make the shopping experience easier to use.
           </p>
           <div className="case-study-hero-actions">
             <a className="button button-orange" href="https://prokemfoods.co.uk/" target="_blank" rel="noreferrer">
@@ -62,7 +62,7 @@ export default function ProkemCaseStudyPage() {
 
       <section className="case-study-context section-pad">
         <div className="container case-study-context-grid">
-          <div><h2>A specialist grocer.<br /><span>A wider sense of home.</span></h2></div>
+          <div><h2>A taste of home.<br /><span>Easier to find and order.</span></h2></div>
           <div>
             <p>
               Prokem is an Afro-Caribbean food retailer based in Preston and
@@ -71,9 +71,9 @@ export default function ProkemCaseStudyPage() {
               poultry, fish, spices, pantry goods, drinks and more.
             </p>
             <p>
-              The current storefront presents more than 200 products across
-              clearly organised aisles, with nationwide delivery information
-              and collection options helping customers understand how to shop.
+              The online shop brings together more than 200 products in clear categories.
+              Customers can browse the range and find information about delivery
+              and collection before placing an order.
             </p>
             <a className="inline-link" href="https://prokemfoods.co.uk/" target="_blank" rel="noreferrer">
               Explore the live storefront <ArrowUpRight size={16} />
@@ -86,7 +86,7 @@ export default function ProkemCaseStudyPage() {
         <div className="container">
           <div className="section-heading">
             <div><h2>One connected brief.<br /><span>Four connected disciplines.</span></h2></div>
-            <p>Instead of treating brand and technology as separate projects, the work connected what Prokem says, how it looks and how customers discover and buy.</p>
+            <p>The brand and the website needed to tell the same story. We worked across the message, visual identity and online shop so customers get a more consistent experience from first impression to checkout.</p>
           </div>
           <div className="case-study-deliverables">
             {deliverables.map((item) => {
@@ -108,15 +108,15 @@ export default function ProkemCaseStudyPage() {
           <div>
             <h2>From discovery<br /><span>to the doorstep.</span></h2>
             <p>
-              The e-commerce journey gives shoppers a way to browse by aisle,
-              understand the available range and find practical delivery and
-              collection information before they place an order.
+              We wanted customers to be able to find what they came for without having to
+              work too hard. The shop organises products into familiar categories
+              and makes delivery and collection details easier to find.
             </p>
           </div>
           <div className="case-study-experience-points">
-            <div><span>01</span><p><strong>Find the right aisle</strong>Shop through familiar food categories, from fresh vegetables and fish to spices, flours and pantry essentials.</p></div>
-            <div><span>02</span><p><strong>Understand the offer</strong>Clear product and sourcing information helps communicate what is available and where it comes from.</p></div>
-            <div><span>03</span><p><strong>Know how fulfilment works</strong>Delivery and collection information makes the route from online basket to customer more transparent.</p></div>
+            <div><span>01</span><p><strong>Find the right aisle</strong>Browse familiar categories, from fresh produce and fish to spices, flours and pantry staples.</p></div>
+            <div><span>02</span><p><strong>Understand the offer</strong>Product details help customers understand what is available before they add it to their basket.</p></div>
+            <div><span>03</span><p><strong>Know how fulfilment works</strong>Delivery and collection details help customers know what to expect after ordering.</p></div>
           </div>
         </div>
       </section>
@@ -124,7 +124,7 @@ export default function ProkemCaseStudyPage() {
       <section className="case-study-scope section-pad">
         <div className="container">
           <div className="case-study-scope-card">
-            <div><h2>Position the business.<br /><span>Build the experience.</span></h2><p>Brand, messaging, design and e-commerce were developed as parts of the same customer journey.</p></div>
+            <div><h2>Position the business.<br /><span>Build the experience.</span></h2><p>We brought the brand, messaging, website and online shop together instead of treating them as separate pieces of work.</p></div>
             <div className="case-study-scope-stamp"><BrandMark /><span>THINK<br />BUILD<br />GROW</span></div>
           </div>
         </div>
@@ -132,7 +132,7 @@ export default function ProkemCaseStudyPage() {
 
       <section className="case-study-cta section-pad">
         <div className="container case-study-cta-inner">
-          <div><h2>Let&apos;s bring your<br /><span>next move together.</span></h2><p>Whether you need positioning, a digital storefront or a complete product experience, start with the challenge. We&apos;ll help shape the right engagement.</p></div>
+          <div><h2>Let&apos;s bring your<br /><span>next move together.</span></h2><p>Need help with your brand, website or online shop? Tell us what you're trying to achieve and we'll work out what kind of support makes sense.</p></div>
           <Link className="button button-orange" href={advisorLink("Brand, positioning & e-commerce", "Prokem case study")}>Explore your project with BuildGenie <ArrowUpRight size={17} /></Link>
         </div>
       </section>
