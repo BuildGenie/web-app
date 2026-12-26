@@ -78,9 +78,9 @@ export default function Home() {
       <section className="hero">
         <div className="hero-grid container">
           <div className="hero-copy">
-            <h1>Good businesses need more than good ideas. <span>They need people who can make things happen.</span></h1>
+            <h1>Ideas are easy. <span>Building what matters takes work.</span></h1>
             <p className="hero-description">
-              We help founders and businesses turn priorities into progress — through strategy, marketing, technology and delivery.
+              We help founders and businesses turn ideas into working products, reach customers and grow through strategy, marketing and technology.
             </p>
             <div className="hero-actions">
               <Link href={advisorLink("Start a project")} className="button button-orange">
