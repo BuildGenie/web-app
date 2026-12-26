@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 
 export const metadata = {
   title: "Selected Client Work | BuildGenie Labs",
-  description: "Explore selected BuildGenie Labs client work across brand identity, positioning, digital experiences and e-commerce.",
+  description: "See how BuildGenie has brought brand, messaging, websites and e-commerce together for a client.",
   alternates: { canonical: "/work" },
   openGraph: {
     type: "website",
@@ -17,10 +17,10 @@ export const metadata = {
 };
 
 const deliverables = [
-  { icon: Target, title: "Brand identity", description: "A clearer visual foundation for how the business presents itself." },
-  { icon: Layers3, title: "Positioning & messaging", description: "A connected story for the products, customers and value the business serves." },
-  { icon: Workflow, title: "Website design & development", description: "A digital experience built to carry the brand into the customer journey." },
-  { icon: ShoppingBag, title: "E-commerce platform", description: "An online storefront that brings product discovery and shopping together." },
+  { icon: Target, title: "Brand identity", description: "A visual identity that gives Prokem a consistent way to show up." },
+  { icon: Layers3, title: "Positioning & messaging", description: "Messaging that explains what Prokem offers and who it serves." },
+  { icon: Workflow, title: "Website design & development", description: "A website that helps customers move from discovering the range to choosing what they need." },
+  { icon: ShoppingBag, title: "E-commerce platform", description: "An online shop where customers can browse the range and place orders." },
 ];
 
 export default function WorkPage() {
@@ -30,7 +30,7 @@ export default function WorkPage() {
       <section className="work-index-hero">
         <div className="container">
           <h1>Thoughtful work.<br /><span>Built to move businesses forward.</span></h1>
-          <p>We connect the decisions behind a business with the experiences customers actually see. Here is a closer look at a client engagement that brought brand, positioning and commerce together.</p>
+          <p>Good client work should make a difference to the business and to the people it serves. This project brought Prokem's brand, messaging and online shop together in one customer experience.</p>
           <div className="work-index-meta"><span>CLIENT ENGAGEMENTS</span><span>STRATEGY · BRAND · DIGITAL · EXECUTION</span></div>
         </div>
       </section>
@@ -44,7 +44,7 @@ export default function WorkPage() {
             <div className="work-featured-copy">
               <div className="work-featured-topline"><span>01 / FOOD & E-COMMERCE</span><span>FEATURED CASE STUDY</span></div>
               <h2>Prokem Afro-Caribbean Foods</h2>
-              <p>We brought the brand foundation and digital storefront together for an Afro-Caribbean food retailer serving customers across the United Kingdom.</p>
+              <p>We worked with Prokem to bring its brand and online shop together, giving customers across the UK a clearer way to discover and buy its Afro-Caribbean food range.</p>
               <div className="work-featured-deliverables">
                 {deliverables.map((item) => {
                   const Icon = item.icon;
@@ -64,8 +64,8 @@ export default function WorkPage() {
         <div className="container work-proof-grid">
           <div><h2>Not isolated outputs.<br /><span>A connected experience.</span></h2></div>
           <div>
-            <p>For Prokem, the work was not limited to making a website or refreshing a visual identity. The engagement brought brand identity, positioning and messaging, website design and e-commerce development into one joined-up customer experience.</p>
-            <p>That is how we approach client work: understand the business first, connect the right disciplines and deliver what the customer needs to experience.</p>
+            <p>For Prokem, a new website on its own wouldn't have been the whole job. The brand, the way the business talks about its products and the online shopping experience all needed to work together. That's what we set out to do.</p>
+            <p>That's how we like to work: understand the business first, then bring the right skills together around what its customers need.</p>
             <Link className="inline-link" href="/services">Explore BuildGenie capabilities <ArrowUpRight size={16} /></Link>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function WorkPage() {
 
       <section className="work-ventures section-pad">
         <div className="container work-ventures-inner">
-          <div><h2>We build our own<br /><span>ventures, too.</span></h2><p>Our ventures keep us close to the challenges of product decisions, customer discovery and growing a community around something useful.</p></div>
+          <div><h2>We build our own<br /><span>ventures, too.</span></h2><p>We're also building Maigie and Cakkie. Working on our own products gives us a first-hand view of the choices and trade-offs that come with building for real people.</p></div>
           <Link className="button button-dark" href="/ventures">Explore our ventures <ArrowUpRight size={16} /></Link>
         </div>
       </section>
@@ -81,7 +81,7 @@ export default function WorkPage() {
       <section className="work-index-cta section-pad">
         <div className="container">
           <h2>Let&apos;s make the work<br /><span>matter to the outcome.</span></h2>
-          <p>Tell us what you are building, where you want to go and what is getting in the way. We&apos;ll help you find the next useful step.</p>
+          <p>Tell us what you're trying to build and where you need a hand. We'll talk it through and help you decide what to do next.</p>
           <Link className="button button-orange" href="/contact">Start a conversation <ArrowUpRight size={16} /></Link>
         </div>
       </section>
