@@ -200,9 +200,10 @@ export default async function SpecialistServicesPage() {
         <div className="container specialist-hero-inner">
           <h1>The right expertise<br />for <span>the work at hand.</span></h1>
           <p>
-            Some challenges need a focused skill, not a full monthly programme.
-            Commission a clearly scoped deliverable or add specialist capacity
-            to an existing BuildGenie engagement.
+            Sometimes you don't need a full programme. You just need a designer, a
+            researcher, a campaign specialist or someone to take a specific piece
+            of work off your plate. We'll agree the brief and deliverable before
+            we start.
           </p>
           <div className="specialist-hero-note">
             <span /> INTERNAL DELIVERY FIRST <i /> SPECIALISTS WHEN THEY ADD VALUE
@@ -217,7 +218,7 @@ export default async function SpecialistServicesPage() {
               <h2>Specific skills.<br /><span>Clearly scoped outputs.</span></h2>
             </div>
             <p>
-              Published figures are guide rates in naira. Every engagement starts with a brief, and we confirm the deliverables, volume, timeline, review process and final fee before work begins.
+              The prices below are guide rates in naira. Tell us what you need and we'll confirm exactly what's included, how long it will take, how feedback will work and what it will cost before you commit.
             </p>
           </div>
 
@@ -264,8 +265,9 @@ export default async function SpecialistServicesPage() {
               <h2>Pay for a defined<br /><span>piece of progress.</span></h2>
             </div>
             <p>
-              We don&apos;t force every requirement into a subscription. The
-              commercial model follows the shape of the work.
+              Not every job needs a monthly retainer. We'll agree a payment model that
+              makes sense for the work, whether that's one defined project or
+              support you need every month.
             </p>
           </div>
           <div className="pricing-model-grid">
@@ -289,10 +291,10 @@ export default async function SpecialistServicesPage() {
           <div>
             <h2>One accountable team.<br /><span>Specialist support by design.</span></h2>
             <p>
-              BuildGenie prefers to deliver through its internal team. Where a
-              brief requires niche expertise or temporary capacity, we may
-              bring in a carefully selected specialist under BuildGenie
-              direction. You have one point of accountability throughout.
+              Our own team leads the work and stays responsible for delivery. If a project
+              needs a specialist skill we don't have in-house, we'll bring in the
+              right person and manage the work with them. You'll still have one
+              clear point of contact.
             </p>
           </div>
           <div className="specialist-delivery-points">
@@ -307,7 +309,7 @@ export default async function SpecialistServicesPage() {
         <div className="container specialist-cta-inner">
           <div>
             <h2>Let&apos;s scope the work<br /><span>before we start.</span></h2>
-            <p>Share the outcome you need. We&apos;ll come back with a practical scope and a clear commercial proposal.</p>
+            <p>Tell us what needs doing and what a good result looks like. We'll come back with a clear scope, timeline and price.</p>
           </div>
           <Link className="button button-orange" href={advisorLink("Specialist services")}>Request a proposal <ArrowUpRight size={17} /></Link>
         </div>
