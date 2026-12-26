@@ -161,22 +161,29 @@ export default async function ServicesPage() {
           {!catalogueAvailable && <p role="status">The service catalogue is temporarily unavailable. Please contact us for current offers.</p>}
           {catalogueAvailable && offers.length === 0 && <p>No offers are currently available. Please contact us to discuss your needs.</p>}
           <div className="engagement-grid">
-            {offers.map(service => <article className="engagement-card" key={service.id}>
-              <h3>{service.name}</h3>
-              {service.description && <p>{service.description}</p>}
-              <ul>{service.packages.map(pkg => {
+            {[...offers].sort((a, b) => Number(/specialist/i.test(a.name)) - Number(/specialist/i.test(b.name))).map(service => <article className="engagement-card" key={service.id}>
+              <div className="catalogue-card-heading">
+                <span className="catalogue-eyebrow">SERVICE AREA</span>
+                <h3>{service.name}</h3>
+                {service.description && <p>{service.description}</p>}
+              </div>
+              <div className="catalogue-packages">{service.packages.map(pkg => {
                 const config = pkg.configuration ?? {};
                 const href = typeof config.href === "string" && publicPaths.has(config.href) ? config.href : "/services";
                 const price = typeof config.displayPrice === "string" && config.displayPrice.trim() ? config.displayPrice : "Contact us for pricing";
                 const timeline = typeof config.timeline === "string" ? config.timeline.trim() : "";
                 const deliverables = Array.isArray(config.deliverables) && config.deliverables.every(item => typeof item === "string") ? config.deliverables : [];
-                return <li key={pkg.id}>
-                  <strong>{pkg.name}</strong> · {price}{timeline && <> · {timeline}</>}
+                return <div className="catalogue-package" key={pkg.id}>
+                  <div className="catalogue-package-title">
+                    <h4>{pkg.name}</h4>
+                    <span>{price}</span>
+                  </div>
+                  {timeline && <span className="catalogue-timeline">{timeline}</span>}
                   {pkg.description && <p>{pkg.description}</p>}
                   {deliverables.length > 0 && <ul>{deliverables.map(item => <li key={item}>{item}</li>)}</ul>}
-                  {href !== "/services" && <Link href={href}>Explore <ArrowUpRight size={14}/></Link>}
-                </li>;
-              })}</ul>
+                  {href !== "/services" && <Link href={href}>View service <ArrowUpRight size={14}/></Link>}
+                </div>;
+              })}</div>
             </article>)}
           </div>
         </div>
