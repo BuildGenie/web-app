@@ -17,10 +17,10 @@ const config: ServicePageConfig = {
   eyebrow: "CUSTOMER SUPPORT",
   headline: "Keep customers supported",
   highlight: "as your product grows.",
-  intro: "Customer experience continues after acquisition. We help startups create responsive support operations, give customers clearer answers and turn recurring questions into product and business insight.",
+  intro: "Getting a customer is only part of the job. They also need useful answers when they have a question or something goes wrong. We help startups set up and run support that looks after customers and shows the team where the product or process needs attention.",
   note: "Final pricing depends on channels, agreed coverage hours, ticket volume, response expectations, complexity and escalation requirements. 24/7 coverage, specialist technical support and additional languages are not included unless explicitly scoped.",
   featuresHeading: "Reliable customer support.",
-  featuresIntro: "The right support setup creates consistency for customers and visibility for your team. We can establish the operation, provide ongoing support capacity or improve the feedback loop.",
+  featuresIntro: "Customers shouldn't have to guess where to go for help, and your team shouldn't have to start from scratch with every enquiry. We'll help put clear channels, responses and escalation steps in place.",
   features: [
     { title: "Support workflows", description: "Set up channels, queues, ownership, escalation paths and response expectations.", icon: Workflow },
     { title: "Customer conversations", description: "Handle enquiries and recurring issues through the agreed channels and coverage window.", icon: MessageCircle },
@@ -28,7 +28,7 @@ const config: ServicePageConfig = {
     { title: "Quality and escalation", description: "Track patterns, identify unresolved issues and route product or account risks to the right owner.", icon: ShieldCheck },
   ],
   offersHeading: "Start with a reliable setup or add ongoing capacity.",
-  offersIntro: "Choose a one-off setup engagement or a monthly support arrangement. Both are scoped around your customers, channels and operating needs.",
+  offersIntro: "Start with the playbook and FAQs, or bring us in to handle support on an ongoing basis. We'll agree the channels, coverage and expected volume before work begins.",
   offers: [
     {
       serviceSlug: "customer-support", packageSlug: "support-playbook-faq",
@@ -44,16 +44,16 @@ const config: ServicePageConfig = {
     },
   ],
   process: [
-    { title: "Understand your customers", description: "Review your product, common enquiries, support channels, customer volume and service expectations." },
-    { title: "Agree the operating model", description: "Set coverage, response standards, access, escalation ownership and reporting." },
-    { title: "Support and improve", description: "Handle conversations, surface recurring friction and feed useful insight back to your team." },
+    { title: "Understand your customers", description: "We'll look at your product, the questions customers ask, where they contact you and how much support they need." },
+    { title: "Agree the operating model", description: "We'll agree when support is available, how quickly customers can expect a reply and what happens when an issue needs to be escalated." },
+    { title: "Support and improve", description: "We'll handle customer conversations and let you know when the same problem keeps coming up, so your team can do something about it." },
   ],
   related: [
     { title: "Marketing & growth", description: "Connect customer feedback to acquisition and retention.", href: "/services/marketing" },
     { title: "Specialist services", description: "Explore other focused execution capabilities.", href: "/services/specialist" },
   ],
   ctaTitle: "Make every customer", ctaHighlight: "feel looked after.",
-  ctaText: "Tell us about your customer channels, expected volume and the kind of support experience you want to provide.",
+  ctaText: "Tell us where your customers ask for help, how many enquiries you receive and what kind of experience you'd like them to have.",
   ctaLabel: "Discuss customer support",
 };
 export default function SupportPage() { return <ServiceLandingPage config={config} publicPath="/services/support" />; }
