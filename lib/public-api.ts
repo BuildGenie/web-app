@@ -49,10 +49,21 @@ export type PublicBlogPost = {
   title: string;
   slug: string;
   excerpt: string;
+  coverImageId: string | null;
+  coverImageAlt: string | null;
   publishedAt: string;
   updatedAt: string;
 };
 export type PublicBlogArticle = PublicBlogPost & { body: string };
+
+export function publicBlogImageUrl(id: string): string {
+  return `${API_BASE}/public/blog/images/${encodeURIComponent(id)}`;
+}
+
+export function resolveBlogImageUrl(url: string): string {
+  const match = /^\/blog-images\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.exec(url);
+  return match?.[1] ? publicBlogImageUrl(match[1]) : url;
+}
 
 export async function getPublicBlogPosts(): Promise<PublicBlogPost[]> {
   const response = await fetch(`${API_BASE}/public/blog`, { cache: "no-store" });
