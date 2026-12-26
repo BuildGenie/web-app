@@ -135,7 +135,7 @@ export async function ServiceLandingPage({ config, publicPath }: { config: Servi
       </section>
       <section className="service-detail-process section-pad">
         <div className="container service-detail-process-grid">
-          <div><h2>A clear plan.<br /><span>Work we own together.</span></h2><p>You'll know what we're working on, who's responsible and how each step connects to the result you're looking for.</p></div>
+          <div><h2>A clear plan.<br /><span>Work we own together.</span></h2><p>You&apos;ll know what we&apos;re working on, who&apos;s responsible and how each step connects to the result you&apos;re looking for.</p></div>
           <div className="service-detail-process-list">
             {displayConfig.process.map((step, index) => (
               <div key={step.title}><span>0{index + 1}</span><section><h3>{step.title}</h3><p>{step.description}</p></section></div>
@@ -147,7 +147,7 @@ export async function ServiceLandingPage({ config, publicPath }: { config: Servi
         <div className="container">
           <div className="section-heading">
             <div><h2>Other ways we can help.</h2></div>
-            <p>If the project needs another skill, we can bring it in. We'll work out the right mix with you rather than asking you to figure it all out alone.</p>
+            <p>If the project needs another skill, we can bring it in. We&apos;ll work out the right mix with you rather than asking you to figure it all out alone.</p>
           </div>
           <div className="service-detail-related-grid">
             {displayConfig.related.map((item) => (
