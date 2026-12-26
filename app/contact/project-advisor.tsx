@@ -221,7 +221,7 @@ export function ProjectAdvisor({ initialService, initialSelection }: { initialSe
       <div className="advisor-lead-modal" role="dialog" aria-modal="true" aria-labelledby="advisor-lead-title">
         <button type="button" className="advisor-modal-close" onClick={() => setShowLeadForm(false)} aria-label="Close"><X size={19}/></button>
         {submitted ? <div role="status"><div className="advisor-modal-icon"><CheckCircle2 size={20}/></div><h2 id="advisor-lead-title">Thanks, {leadName}.</h2><p>Your enquiry and recent conversation have been saved for our team to review.</p></div> : <>
-          <div className="advisor-modal-icon"><MessageCircle size={20}/></div><h2 id="advisor-lead-title">Let&apos;s build together.</h2><p>Share your details and we&apos;ll save your enquiry and recent conversation for the team to review.</p>
+          <div className="advisor-modal-icon"><MessageCircle size={20}/></div><h2 id="advisor-lead-title">Let&apos;s talk about your project.</h2><p>Leave your details and our team will follow up about your enquiry.</p>
           <form onSubmit={submitRequest}>
             <label>Your name<input value={leadName} onChange={event => setLeadName(event.target.value)} required autoComplete="name" maxLength={160}/></label>
             <label>Company or product <input value={leadCompany} onChange={event => setLeadCompany(event.target.value)} autoComplete="organization" maxLength={160}/></label>
