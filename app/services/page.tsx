@@ -158,7 +158,7 @@ export default async function ServicesPage() {
         <div className="container">
           <div className="section-heading">
             <div><h2>Explore the catalogue.</h2></div>
-            <p>Current packages and guide prices from our service catalogue.</p>
+            <p>See the services we offer, what they include and the guide prices where available.</p>
           </div>
           {!catalogueAvailable && <p role="status">The service catalogue is temporarily unavailable. Please contact us for current offers.</p>}
           {catalogueAvailable && offers.length === 0 && <p>No offers are currently available. Please contact us to discuss your needs.</p>}
@@ -191,8 +191,7 @@ export default async function ServicesPage() {
               <h2>Connected capabilities.<br /><span>Practical outcomes.</span></h2>
             </div>
             <p>
-              We assemble the right mix of thinking and execution around your
-              goals. You don&apos;t need to buy everything to get started.
+              You don't have to take on every service at once. We'll start with the problem you're trying to solve and agree which skills and support will actually help.
             </p>
           </div>
 
