@@ -53,7 +53,7 @@ export default function AboutPage() {
           <div><h2>Good ideas need a clear route<br /><span>from decision to delivery.</span></h2></div>
           <div>
             <p>Building a business can mean juggling a lot of different people and priorities: working out what customers need, deciding what to build, finding those customers and keeping the operation moving. When every part sits with a different provider, the work can become harder to coordinate than it needs to be.</p>
-            <p>We started BuildGenie to make that work feel more connected. We bring clear thinking and practical execution together, so a plan doesn't end as a document and good ideas have a better chance of becoming real.</p>
+            <p>We started BuildGenie to make that work feel more connected. We bring clear thinking and practical execution together, so a plan doesn&apos;t end as a document and good ideas have a better chance of becoming real.</p>
           </div>
         </div>
       </section>
@@ -80,7 +80,7 @@ export default function AboutPage() {
         <div className="container about-model-grid">
           <div>
             <h2>One partner.<br /><span>Defined ways to work together.</span></h2>
-            <p>We aren't a marketing agency that only runs campaigns, or a consultancy that leaves you with a presentation and a to-do list. Depending on what your business needs, we can help test an idea, set direction, build the product, reach customers or take on specialist work.</p>
+            <p>We aren&apos;t a marketing agency that only runs campaigns, or a consultancy that leaves you with a presentation and a to-do list. Depending on what your business needs, we can help test an idea, set direction, build the product, reach customers or take on specialist work.</p>
           </div>
           <div className="about-model-list">
             <div><Compass size={19} /><span><b>Think</b>Research, validation, strategy and direction.</span></div>
@@ -94,7 +94,7 @@ export default function AboutPage() {
       <section className="about-ventures section-pad">
         <div className="container about-ventures-inner">
           <div><h2>We build alongside<br /><span>the businesses we support.</span></h2>
-            <p>We're building products ourselves. Working on Maigie and Cakkie keeps us close to the real work: making product decisions, listening to users, earning trust and improving something over time.</p>
+            <p>We&apos;re building products ourselves. Working on Maigie and Cakkie keeps us close to the real work: making product decisions, listening to users, earning trust and improving something over time.</p>
           </div>
           <div className="about-venture-links">
             <Link href="/ventures/maigie"><span><b>Maigie</b><small>An intelligent learning environment.</small></span><ArrowUpRight size={18} /></Link>
@@ -107,7 +107,7 @@ export default function AboutPage() {
 
       <section className="about-cta section-pad">
         <div className="container about-cta-inner">
-          <div><h2>Tell us what's not working.<br /><span>Let's work out what to do next.</span></h2></div>
+          <div><h2>Tell us what&apos;s not working.<br /><span>Let&apos;s work out what to do next.</span></h2></div>
           <Link className="button button-orange" href="/contact">Start a conversation <ArrowUpRight size={17} /></Link>
         </div>
       </section>
