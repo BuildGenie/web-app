@@ -189,7 +189,7 @@ export default async function ServicesPage() {
               <h2>Connected capabilities.<br /><span>Practical outcomes.</span></h2>
             </div>
             <p>
-              You don't have to take on every service at once. We'll start with the problem you're trying to solve and agree which skills and support will actually help.
+              You don&apos;t have to take on every service at once. We&apos;ll start with the problem you&apos;re trying to solve and agree which skills and support will actually help.
             </p>
           </div>
 
@@ -235,7 +235,7 @@ export default async function ServicesPage() {
               <h2>Start where you are.<br /><span>Choose what you need.</span></h2>
             </div>
             <p>
-              The right kind of support depends on where your business is and what needs to happen next. Here's how we usually work with clients.
+              The right kind of support depends on where your business is and what needs to happen next. Here&apos;s how we usually work with clients.
             </p>
           </div>
 
