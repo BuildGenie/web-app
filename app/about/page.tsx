@@ -36,7 +36,7 @@ export default function AboutPage() {
         <div className="container about-hero-grid">
           <div>
             <h1>Built for founders.<br /><span>Committed to the work.</span></h1>
-            <p>BuildGenie Labs works with people building businesses. We help make sense of the next challenge, decide what needs to happen and bring the right mix of strategy, marketing, technology and hands-on delivery to get it done.</p>
+            <p>BuildGenie Labs helps founders turn business challenges into clear plans, useful products and measurable progress.</p>
             <Link className="button button-orange" href={advisorLink("Start a project")}>Work with us <ArrowUpRight size={17} /></Link>
           </div>
           <div className="about-hero-art" aria-label="BuildGenie Labs connected capabilities">
@@ -52,8 +52,8 @@ export default function AboutPage() {
         <div className="container about-belief-grid">
           <div><h2>Good ideas need a clear route<br /><span>from decision to delivery.</span></h2></div>
           <div>
-            <p>Building a business can mean juggling a lot of different people and priorities: working out what customers need, deciding what to build, finding those customers and keeping the operation moving. When every part sits with a different provider, the work can become harder to coordinate than it needs to be.</p>
-            <p>We started BuildGenie to make that work feel more connected. We bring clear thinking and practical execution together, so a plan doesn&apos;t end as a document and good ideas have a better chance of becoming real.</p>
+            <p>Growing a business means connecting customer needs, product decisions, marketing and operations. When those pieces work in isolation, progress gets harder.</p>
+            <p>BuildGenie brings strategy and hands-on delivery together — so good decisions become useful work.</p>
           </div>
         </div>
       </section>
@@ -80,7 +80,7 @@ export default function AboutPage() {
         <div className="container about-model-grid">
           <div>
             <h2>One partner.<br /><span>Defined ways to work together.</span></h2>
-            <p>We aren&apos;t a marketing agency that only runs campaigns, or a consultancy that leaves you with a presentation and a to-do list. Depending on what your business needs, we can help test an idea, set direction, build the product, reach customers or take on specialist work.</p>
+            <p>We combine consulting, creative, technology and execution. Engage us for a focused challenge or bring us in across the work.</p>
           </div>
           <div className="about-model-list">
             <div><Compass size={19} /><span><b>Think</b>Research, validation, strategy and direction.</span></div>
@@ -94,7 +94,7 @@ export default function AboutPage() {
       <section className="about-ventures section-pad">
         <div className="container about-ventures-inner">
           <div><h2>We build alongside<br /><span>the businesses we support.</span></h2>
-            <p>We&apos;re building products ourselves. Working on Maigie and Cakkie keeps us close to the real work: making product decisions, listening to users, earning trust and improving something over time.</p>
+            <p>Our own ventures, Maigie and Cakkie, keep us accountable to the same product decisions, customer feedback and delivery challenges our clients face.</p>
           </div>
           <div className="about-venture-links">
             <Link href="/ventures/maigie"><span><b>Maigie</b><small>An intelligent learning environment.</small></span><ArrowUpRight size={18} /></Link>
