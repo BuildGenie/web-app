@@ -9,10 +9,10 @@ import { trackEvent } from "@/components/analytics";
 import { getPublicServices, submitPublicLead, sendAdvisorMessage, type AdvisorMessage, type PublicService } from "@/lib/public-api";
 
 const suggestions = [
-  { title: "Explore an idea", prompt: "I have an idea I want to explore, but I'm not sure where to start." },
-  { title: "Find my next move", prompt: "Help me figure out the next step for my business." },
-  { title: "Reach more customers", prompt: "I'd like to find more customers. Can we brainstorm a growth plan?" },
-  { title: "Build a digital product", prompt: "I want to build a digital product. Help me think through the possibilities." },
+  { title: "Explore an idea", prompt: "I have an idea, but I need help working out whether it's worth pursuing." },
+  { title: "Find my next move", prompt: "I'm not sure what my business should focus on next." },
+  { title: "Reach more customers", prompt: "I need to reach more of the right customers. Where should I start?" },
+  { title: "Build a digital product", prompt: "I want to build a digital product, but I need help shaping the idea." },
 ];
 
 function AdvisorAvatar() {
@@ -181,7 +181,7 @@ export function ProjectAdvisor({ initialService, initialSelection }: { initialSe
     <div className="advisor-chat-shell">
       <div className="advisor-chat-content">
         {messages.length === 0 ? <div className="advisor-chat-welcome">
-          <h1>Plan your next step. <em>Talk through the details.</em></h1>
+          <h1>Tell us what's on your mind. <em>We'll think it through with you.</em></h1>
           <p>Bring your questions, your half-formed ideas, or the thing keeping you up at night. We&apos;ll find a way forward together.</p>
           <div className="advisor-chat-suggestions">{suggestions.map((item, index) => <button key={item.title} type="button" onClick={() => send(item.prompt)}><span>{index < 2 ? <Lightbulb size={18}/> : <MessageCircle size={18}/>}</span><strong>{item.title}</strong><small>{item.prompt}</small><ArrowRight size={15}/></button>)}</div>
         </div> : <div className="advisor-chat-thread" aria-live="polite">
