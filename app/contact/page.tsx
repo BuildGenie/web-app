@@ -5,7 +5,7 @@ import { ProjectAdvisor } from "./project-advisor";
 export const metadata = {
   title: "Project Advisor | BuildGenie Labs",
   description:
-    "Think through your next business move with BuildGenie. Explore practical recommendations, relevant services and transparent guide pricing before deciding what to do next.",
+    "Talk through a business idea, a product challenge or a growth question with BuildGenie. Get help working out what to do next and which services might help.",
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
