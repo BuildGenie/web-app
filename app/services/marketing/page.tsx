@@ -21,7 +21,7 @@ import { getPublicServices } from "@/lib/public-api";
 export const metadata = {
   title: "Marketing & Growth | BuildGenie Labs",
   description:
-    "Practical marketing, validation and growth execution for startups. BuildGenie Labs helps founders find customers and build momentum.",
+    "Marketing support for startups that want to reach the right customers, learn what works and build steady growth.",
   alternates: { canonical: "/services/marketing" },
   openGraph: {
     type: "website",
@@ -436,8 +436,8 @@ export default async function MarketingGrowthPage() {
       <section className="marketing-cta section-pad">
         <div className="container marketing-cta-inner">
           <div>
-            <h2>Let&apos;s make growth<br /><span>part of the plan.</span></h2>
-            <p>Tell us what you&apos;re building, what you&apos;ve tried and where you&apos;d like to go next.</p>
+            <h2>Let's make growth<br /><span>something you can work on.</span></h2>
+            <p>Tell us about the product, the customers you're trying to reach and what's been difficult so far.</p>
           </div>
           <Link className="button button-orange" href={advisorLink("Marketing & growth")}>
             Start a conversation <ArrowUpRight size={17} />
