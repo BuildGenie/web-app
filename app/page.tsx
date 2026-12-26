@@ -52,15 +52,15 @@ const services = [
 ];
 
 const steps = [
-  ["01", "Understand", "We learn about your business, customers and the challenge you want to solve."],
-  ["02", "Agree on a plan", "We define the priorities, scope and people needed for the work."],
-  ["03", "Build and deliver", "We carry out the work and keep you informed as it progresses."],
-  ["04", "Review and improve", "We review the work with you and agree on what comes next."],
+  ["01", "Understand", "We get to know the business, the people you serve and what's getting in the way."],
+  ["02", "Agree on a plan", "We agree what matters most, what we'll deliver and who needs to be involved."],
+  ["03", "Build and deliver", "We do the work, share progress and deal with questions as they come up."],
+  ["04", "Review and improve", "We look at what changed, what we learned and whether there's a useful next step."],
 ];
 
 export const metadata = {
   title: "BuildGenie Labs | Strategy, Growth, Technology & Execution",
-  description: "BuildGenie Labs helps founders plan, build and launch with strategy, marketing and technology in one team.",
+  description: "BuildGenie works with founders and businesses to solve problems, build products, reach customers and get important work done.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -78,11 +78,12 @@ export default function Home() {
       <section className="hero">
         <div className="hero-grid container">
           <div className="hero-copy">
-            <h1>A team to plan, build and <span>grow your business.</span></h1>
+            <h1>Good businesses need more than good ideas. <span>They need people who can make things happen.</span></h1>
             <p className="hero-description">
-              We help founders plan, build and launch. From business strategy
-              and branding to websites, products and marketing, we bring the
-              work together in one team.
+              We work with founders and businesses to figure out what comes next, build
+              what they need and get it in front of the right people. From the
+              first business decision to the product, technology and marketing
+              behind it, we're here to help move things forward.
             </p>
             <div className="hero-actions">
               <Link href={advisorLink("Start a project")} className="button button-orange">
@@ -98,9 +99,8 @@ export default function Home() {
             <p className="hero-project-label">Featured client work</p>
             <h2>Prokem Afro-Caribbean Foods</h2>
             <p>
-              For this Afro-Caribbean food retailer, we brought brand identity,
-              messaging and an online storefront together for customers across
-              the UK.
+              We helped Prokem bring its brand, message and online shop together, making
+              it easier for customers across the UK to discover its range and shop.
             </p>
             <div className="hero-project-tags">
               <span>Brand identity</span>
@@ -123,7 +123,7 @@ export default function Home() {
             <div>
               <h2>What we can<br /><span>help you do.</span></h2>
             </div>
-            <p>Choose the support your business needs, from a focused project to work across several disciplines.</p>
+            <p>Every business has a different problem to solve. You might need a clearer plan, more customers, a digital product or help getting the day-to-day work done. We can take on one part or work alongside you across several.</p>
           </div>
           <div className="service-grid">
             {services.map((service) => {
@@ -155,7 +155,7 @@ export default function Home() {
             <div>
               <h2>How we<br /><span>work together.</span></h2>
             </div>
-            <p>Every engagement starts with your goals. Together, we agree on the scope and keep you involved throughout the work.</p>
+            <p>We start by listening. Once we understand what you're trying to achieve, we'll agree on the work, who is responsible and how we'll know it's moving in the right direction. You'll know what's happening and what comes next.</p>
           </div>
           <div className="steps-grid">
             {steps.map(([number, title, description]) => (
@@ -175,7 +175,7 @@ export default function Home() {
             <div>
               <h2>BuildGenie also<br /><span>builds its own ventures.</span></h2>
             </div>
-            <p>Our work is informed by the realities of building products, finding customers and growing businesses from the ground up.</p>
+            <p>We're building our own products, too. That means we know the decisions, setbacks and small wins that come with turning an idea into something people use.</p>
           </div>
           <div className="venture-grid">
             <article className="venture-card venture-maigie">
@@ -183,7 +183,7 @@ export default function Home() {
               <div className="venture-art maigie-art">
                 <Image className="maigie-logo" src="/maigie-logo.png" alt="Maigie" width={480} height={198} />
               </div>
-              <div className="venture-info"><div><h3>Maigie</h3><p>A learning platform designed to support learners as they progress.</p></div><span>PRODUCT VENTURE</span></div>
+              <div className="venture-info"><div><h3>Maigie</h3><p>An intelligent learning environment that carries context across learning, questions, preparation, practice and reflection.</p></div><span>PRODUCT VENTURE</span></div>
               <Link className="venture-explore-link" href="/ventures/maigie">Explore Maigie <ArrowUpRight size={15} /></Link>
             </article>
             <article className="venture-card venture-cakkie">
@@ -191,7 +191,7 @@ export default function Home() {
               <div className="venture-art cakkie-art">
                 <Image className="cakkie-logo" src="/cakkie-logo.svg" alt="Cakkie" width={300} height={150} />
               </div>
-              <div className="venture-info"><div><h3>Cakkie</h3><p>A social platform bringing cake enthusiasts and creators together.</p></div><span>PRODUCT VENTURE</span></div>
+              <div className="venture-info"><div><h3>Cakkie</h3><p>A social platform for people who love cakes, make them and want to share what they create.</p></div><span>PRODUCT VENTURE</span></div>
               <Link className="venture-explore-link" href="/ventures/cakkie">Explore Cakkie <ArrowUpRight size={15} /></Link>
             </article>
           </div>
@@ -203,7 +203,7 @@ export default function Home() {
           <div className="contact-orbit"><div /><div /><div /></div>
           <div className="contact-content">
             <h2>What are you<br /><span>working towards?</span></h2>
-            <p>Tell us where you are, what you&apos;re trying to achieve and what&apos;s getting in the way. We&apos;ll take it from there.</p>
+            <p>Tell us what you're working on, what you'd like to change and what's making it difficult. We'll listen, ask a few questions and help you work out a sensible next step.</p>
             <Link href="/contact" className="button button-orange">Start a conversation <ArrowUpRight size={17} /></Link>
           </div>
           <div className="contact-side-note">GOOD THINGS<br />GET BUILT<br /><span>TOGETHER.</span></div>
