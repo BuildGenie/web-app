@@ -182,7 +182,7 @@ export function ProjectAdvisor({ initialService, initialSelection }: { initialSe
       <div className="advisor-chat-content">
         {messages.length === 0 ? <div className="advisor-chat-welcome">
           <h1>Tell us what&apos;s on your mind. <em>We&apos;ll think it through with you.</em></h1>
-          <p>Bring your questions, your half-formed ideas, or the thing keeping you up at night. We&apos;ll find a way forward together.</p>
+          <p>Tell us what you’re trying to solve. We’ll help you think through the options.</p>
           <div className="advisor-chat-suggestions">{suggestions.map((item, index) => <button key={item.title} type="button" onClick={() => send(item.prompt)}><span>{index < 2 ? <Lightbulb size={18}/> : <MessageCircle size={18}/>}</span><strong>{item.title}</strong><small>{item.prompt}</small><ArrowRight size={15}/></button>)}</div>
         </div> : <div className="advisor-chat-thread" aria-live="polite">
           {messages.map((message, index) => <article key={index} className={`advisor-chat-bubble advisor-chat-bubble-${message.role}`}>
@@ -221,7 +221,7 @@ export function ProjectAdvisor({ initialService, initialSelection }: { initialSe
       <div className="advisor-lead-modal" role="dialog" aria-modal="true" aria-labelledby="advisor-lead-title">
         <button type="button" className="advisor-modal-close" onClick={() => setShowLeadForm(false)} aria-label="Close"><X size={19}/></button>
         {submitted ? <div role="status"><div className="advisor-modal-icon"><CheckCircle2 size={20}/></div><h2 id="advisor-lead-title">Thanks, {leadName}.</h2><p>Your enquiry and recent conversation have been saved for our team to review.</p></div> : <>
-          <div className="advisor-modal-icon"><MessageCircle size={20}/></div><h2 id="advisor-lead-title">Let&apos;s talk about your project.</h2><p>Leave your details and our team will follow up about your enquiry.</p>
+          <div className="advisor-modal-icon"><MessageCircle size={20}/></div><h2 id="advisor-lead-title">Let&apos;s talk about your project.</h2><p>Share your details and our team will be in touch.</p>
           <form onSubmit={submitRequest}>
             <label>Your name<input value={leadName} onChange={event => setLeadName(event.target.value)} required autoComplete="name" maxLength={160}/></label>
             <label>Company or product <input value={leadCompany} onChange={event => setLeadCompany(event.target.value)} autoComplete="organization" maxLength={160}/></label>
