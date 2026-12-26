@@ -144,7 +144,7 @@ export default async function ServicesPage() {
         <div className="container services-hero-inner">
           <h1>From the first question<br />to <span>what comes next.</span></h1>
           <p>
-            You might be trying to work out whether an idea is worth pursuing, how to find customers or what it will take to build a product. We bring strategy, marketing, technology and delivery together to help you make progress.
+            From validating an idea to finding customers or building a product, explore the support that fits your next priority.
           </p>
           <div className="services-hero-meta">
             <span>THINK CLEARLY</span><i /><span>BUILD INTENTIONALLY</span><i /><span>GROW CONSISTENTLY</span>
@@ -156,7 +156,7 @@ export default async function ServicesPage() {
         <div className="container">
           <div className="section-heading">
             <div><h2>Explore the catalogue.</h2></div>
-            <p>See the services we offer, what they include and the guide prices where available.</p>
+            <p>Browse available services, deliverables and guide prices.</p>
           </div>
           {!catalogueAvailable && <p role="status">The service catalogue is temporarily unavailable. Please contact us for current offers.</p>}
           {catalogueAvailable && offers.length === 0 && <p>No offers are currently available. Please contact us to discuss your needs.</p>}
@@ -189,7 +189,7 @@ export default async function ServicesPage() {
               <h2>Connected capabilities.<br /><span>Practical outcomes.</span></h2>
             </div>
             <p>
-              You don&apos;t have to take on every service at once. We&apos;ll start with the problem you&apos;re trying to solve and agree which skills and support will actually help.
+              Start with the problem. We’ll scope the right combination of skills and support.
             </p>
           </div>
 
@@ -235,7 +235,7 @@ export default async function ServicesPage() {
               <h2>Start where you are.<br /><span>Choose what you need.</span></h2>
             </div>
             <p>
-              The right kind of support depends on where your business is and what needs to happen next. Here&apos;s how we usually work with clients.
+              Choose a focused engagement or ongoing support, depending on the outcome you need.
             </p>
           </div>
 
@@ -258,8 +258,7 @@ export default async function ServicesPage() {
           <div>
             <h2>Not sure what you need<br /><span>just yet?</span></h2>
             <p>
-              That&apos;s a good place to start. Tell us what you&apos;re working on and
-              we&apos;ll help you identify the next practical step.
+              Tell us what you need to achieve. We’ll help you work out the next step.
             </p>
           </div>
           <Link className="button button-orange" href="/contact">
