@@ -23,7 +23,7 @@ export default function VenturesPage() {
       <section className="ventures-index-hero">
         <div className="container">
           <h1>We don&apos;t just help<br /><span>others build.</span></h1>
-          <p>We're building our own products alongside our client work. That keeps us close to the questions every builder faces: what do people need, what should we make, and how do we earn the right to keep improving it?</p>
+          <p>We&apos;re building our own products alongside our client work. That keeps us close to the questions every builder faces: what do people need, what should we make, and how do we earn the right to keep improving it?</p>
           <div className="ventures-index-meta"><span>OUR PRODUCT VENTURES</span><span>THINK · BUILD · LEARN</span></div>
         </div>
       </section>
@@ -32,7 +32,7 @@ export default function VenturesPage() {
         <div className="container">
           <div className="ventures-index-heading">
             <div><h2>Different problems.<br /><span>One builder&apos;s mindset.</span></h2></div>
-            <p>Maigie and Cakkie solve very different problems. Here's a little about each one and what we're working towards.</p>
+            <p>Maigie and Cakkie solve very different problems. Here&apos;s a little about each one and what we&apos;re working towards.</p>
           </div>
           <div className="ventures-index-grid">
             <Link href="/ventures/maigie" className="ventures-index-card">
@@ -64,8 +64,8 @@ export default function VenturesPage() {
 
       <section className="ventures-index-cta section-pad">
         <div className="container">
-          <h2>Have something in mind?<br /><span>Let's figure out what it needs.</span></h2>
-          <p>Tell us what you're thinking about. We can help you test whether the idea has legs, work out what to build and plan how to reach the people it is for.</p>
+          <h2>Have something in mind?<br /><span>Let&apos;s figure out what it needs.</span></h2>
+          <p>Tell us what you&apos;re thinking about. We can help you test whether the idea has legs, work out what to build and plan how to reach the people it is for.</p>
           <Link className="button button-orange" href="/contact">Talk to BuildGenie <ArrowUpRight size={16} /></Link>
         </div>
       </section>
