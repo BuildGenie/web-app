@@ -214,7 +214,7 @@ export default async function MarketingGrowthPage() {
             <h1>Get your product<br />in front of <span>the right people.</span></h1>
             <p>
               If marketing feels like a lot of activity without enough to show for it,
-              let's take a closer look. We help startups understand who they're
+              let&apos;s take a closer look. We help startups understand who they&apos;re
               trying to reach, what will get their attention and which activities
               are worth doing consistently.
             </p>
@@ -256,8 +256,8 @@ export default async function MarketingGrowthPage() {
             <h2>Marketing should create<br /><span>momentum you can measure.</span></h2>
           </div>
           <p>
-            More posts don't automatically mean more customers. We look at the whole
-            journey: what you're promising, who needs it, how people find you and
+            More posts don&apos;t automatically mean more customers. We look at the whole
+            journey: what you&apos;re promising, who needs it, how people find you and
             what happens after they arrive. Then we focus the work on the things
             most likely to move the business forward.
           </p>
@@ -318,8 +318,8 @@ export default async function MarketingGrowthPage() {
             </div>
             <p>
               With a monthly plan, you get people who know the product, a clear plan for
-              the month and work that keeps moving. You don't have to build a
-              marketing team before you're ready.
+              the month and work that keeps moving. You don&apos;t have to build a
+              marketing team before you&apos;re ready.
             </p>
           </div>
 
@@ -436,8 +436,8 @@ export default async function MarketingGrowthPage() {
       <section className="marketing-cta section-pad">
         <div className="container marketing-cta-inner">
           <div>
-            <h2>Let's make growth<br /><span>something you can work on.</span></h2>
-            <p>Tell us about the product, the customers you're trying to reach and what's been difficult so far.</p>
+            <h2>Let&apos;s make growth<br /><span>something you can work on.</span></h2>
+            <p>Tell us about the product, the customers you&apos;re trying to reach and what&apos;s been difficult so far.</p>
           </div>
           <Link className="button button-orange" href={advisorLink("Marketing & growth")}>
             Start a conversation <ArrowUpRight size={17} />
