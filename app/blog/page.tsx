@@ -6,7 +6,7 @@ import { getPublicBlogPosts } from "@/lib/public-api";
 
 export const metadata = {
   title: "Blog",
-  description: "Practical guides for founders building digital products, launching and growing their businesses.",
+  description: "Practical advice for founders building products, reaching customers and growing a business.",
   alternates: { canonical: "/blog" },
 };
 
@@ -19,7 +19,7 @@ export default async function BlogPage() {
     <section className="blog-hero">
       <div className="container">
         <h1>Practical guides<br /> <span>for founders.</span></h1>
-        <p>Make better decisions about building products, launching and growing your business.</p>
+        <p>Straightforward advice for the decisions that come with building a product, finding customers and running a business.</p>
       </div>
     </section>
     <section className="blog-list section-pad">
