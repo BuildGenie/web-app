@@ -161,7 +161,7 @@ export default async function ServicesPage() {
           {!catalogueAvailable && <p role="status">The service catalogue is temporarily unavailable. Please contact us for current offers.</p>}
           {catalogueAvailable && offers.length === 0 && <p>No offers are currently available. Please contact us to discuss your needs.</p>}
           <div className="engagement-grid">
-            {[...offers].sort((a, b) => Number(/specialist/i.test(a.name)) - Number(/specialist/i.test(b.name))).map(service => <article className="engagement-card" key={service.id}>
+            {[...offers].sort((a, b) => { const rank = (name: string) => /growth strategy/i.test(name) ? 0 : /hybrid engagement/i.test(name) ? 1 : /specialist/i.test(name) ? 99 : 2; return rank(a.name) - rank(b.name); }).map(service => <article className={`engagement-card${/specialist/i.test(service.name) ? " engagement-card-specialist" : ""}`} key={service.id}>
               <div className="catalogue-card-heading">
                 <span className="catalogue-eyebrow">SERVICE AREA</span>
                 <h3>{service.name}</h3>
