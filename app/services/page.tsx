@@ -144,9 +144,7 @@ export default async function ServicesPage() {
         <div className="container services-hero-inner">
           <h1>From the first question<br />to <span>what comes next.</span></h1>
           <p>
-            BuildGenie Labs brings strategy, marketing, technology and execution
-            together. Start with the challenge in front of you; we&apos;ll help work
-            out what it takes to move forward.
+            You might be trying to work out whether an idea is worth pursuing, how to find customers or what it will take to build a product. We bring strategy, marketing, technology and delivery together to help you make progress.
           </p>
           <div className="services-hero-meta">
             <span>THINK CLEARLY</span><i /><span>BUILD INTENTIONALLY</span><i /><span>GROW CONSISTENTLY</span>
@@ -237,8 +235,7 @@ export default async function ServicesPage() {
               <h2>Start where you are.<br /><span>Choose what you need.</span></h2>
             </div>
             <p>
-              Engagements are designed around the stage of your business and
-              the kind of support that will make the biggest difference.
+              The right kind of support depends on where your business is and what needs to happen next. Here's how we usually work with clients.
             </p>
           </div>
 
