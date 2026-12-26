@@ -135,7 +135,7 @@ export async function ServiceLandingPage({ config, publicPath }: { config: Servi
       </section>
       <section className="service-detail-process section-pad">
         <div className="container service-detail-process-grid">
-          <div><h2>Clear steps.<br /><span>Shared ownership.</span></h2><p>We keep the work transparent, practical and connected to the outcome you need.</p></div>
+          <div><h2>A clear plan.<br /><span>Work we own together.</span></h2><p>You'll know what we're working on, who's responsible and how each step connects to the result you're looking for.</p></div>
           <div className="service-detail-process-list">
             {displayConfig.process.map((step, index) => (
               <div key={step.title}><span>0{index + 1}</span><section><h3>{step.title}</h3><p>{step.description}</p></section></div>
@@ -146,8 +146,8 @@ export async function ServiceLandingPage({ config, publicPath }: { config: Servi
       <section className="service-detail-related section-pad">
         <div className="container">
           <div className="section-heading">
-            <div><h2>More ways to move the work forward.</h2></div>
-            <p>Bring in another capability when the work requires it. We can shape the right combination around your stage and priorities.</p>
+            <div><h2>Other ways we can help.</h2></div>
+            <p>If the project needs another skill, we can bring it in. We'll work out the right mix with you rather than asking you to figure it all out alone.</p>
           </div>
           <div className="service-detail-related-grid">
             {displayConfig.related.map((item) => (
